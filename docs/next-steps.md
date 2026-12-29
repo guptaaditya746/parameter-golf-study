@@ -19,3 +19,7 @@ Across 80 matched checkpoints, adaptive allocation reproduced the uniform five-b
 Each of three seeds trained on 98.304 million FineWeb targets. Decoded losses averaged 1.67831 bits per byte at full precision, 1.70287 at four bits, 1.68324 at five and 1.68329 under the adaptive policy. The paired change versus uniform five bits was +0.000048 with a 95% seed interval of [-0.000075, +0.000170]. Adaptive won 0 pairs. Each arm used 62,021,632 validation targets with 151,080,363 decoded target bytes.
 
 Report the selected matrix layouts alongside prediction errors. Compare an actual rate-distortion curve with promotion under an equal upper bound. Reserve new validation data before choosing a rule.
+
+## Resume point
+
+The research step closed when the five-hour Codex allowance reached the reserved 5%. Slurm still had time available. One existing allocation served all eight studies. The work stopped before additional training. All three one-shard seeds and their four original precision arms finished. The later exact allocation comparison stopped on SIGTERM during seed 1 after the mixed arm. No complete comparison against the shuffle is available. The acceptance criterion remains unresolved. The local resume path requires the saved training folders.

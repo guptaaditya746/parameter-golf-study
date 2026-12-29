@@ -17,3 +17,7 @@ All paired states passed reference-score and payload checks. Each of 16 contrast
 Each of three seeds trained on 98.304 million FineWeb targets. Decoded losses averaged 1.67831 bits per byte at full precision, 1.70287 at four bits, 1.68324 at five and 1.68329 under the adaptive policy. The paired change versus uniform five bits was +0.000048 with a 95% seed interval of [-0.000075, +0.000170]. Adaptive won 0 pairs. Each arm used 62,021,632 validation targets with 151,080,363 decoded target bytes.
 
 [Protocol and commands](transfer.md) · [Per-seed score and size](../results/transfer.md). The trial uses a 512-token evaluation context, one training shard and an external decoder. Test-set curves from WikiText informed this follow-up. The FineWeb diagnostic uses the reference byte accounting. It cannot establish a full challenge score. The interval uses the paired t statistic with two degrees of freedom. It describes variation across initializations under identical training order.
+
+## Allocation closeout
+
+The research step closed when the five-hour Codex allowance reached the reserved 5%. Slurm still had time available. One existing allocation served all eight studies. The work stopped before additional training. All three one-shard seeds and their four original precision arms finished. The later exact allocation comparison stopped on SIGTERM during seed 1 after the mixed arm. No complete comparison against the shuffle is available. The acceptance criterion remains unresolved. The local resume path requires the saved training folders.
