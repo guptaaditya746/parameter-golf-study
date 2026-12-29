@@ -1,0 +1,26 @@
+# Parameter Golf Study
+
+**How much language modelling quality fits in a fixed byte and time budget?**
+
+The original challenge targets a 16 MB artifact and under ten minutes on eight H100s. FineWeb validation uses bits per byte. The demo converts summed natural-log loss to bits per original byte and accounts for code and model bytes.
+
+**Status** · CPU demonstration with synthetic inputs. Official evaluation pending.
+
+## Quick start
+
+Use Python 3.11 or newer from the repository root. The demo and tests use the standard library.
+
+```bash
+python scripts/demo.py
+python -m unittest discover -s tests -v
+```
+
+The demo prints JSON. The [saved example](results/demo.json) is reproducible without a GPU or a dataset download.
+
+## First experiment
+
+Pin the reference commit, tokenizer and validation shards. Verify the byte count against the reference evaluator. Record compressed weights, decoder code and every required artifact.
+
+[Run plan](docs/PLAN.md) · [Ideas log](docs/ideas-log.md) · [Learning notes](NOTES.md) · [Results](results/README.md)
+
+[Project page](https://github.com/openai/parameter-golf) · [Technical reference](https://github.com/openai/parameter-golf)
