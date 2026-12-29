@@ -1,0 +1,466 @@
+{
+  "128-500": {
+    "independent": {
+      "difference": {
+        "mean": 0.0008175507154050798,
+        "range95": [
+          -0.00021272244963080117,
+          0.0018478238804409608
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 0,
+      "mean_bytes_saved": 8601.6,
+      "four_minus_five": {
+        "mean": 0.03313218916199876,
+        "range95": [
+          0.02875752040340895,
+          0.037506857920588575
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.008415992807053473,
+        "range95": [
+          0.007097215295771183,
+          0.009734770318335762
+        ],
+        "improved": 0
+      }
+    },
+    "shared": {
+      "difference": {
+        "mean": 0.0,
+        "range95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 5,
+      "mean_bytes_saved": 0,
+      "four_minus_five": {
+        "mean": 0.03582113926119872,
+        "range95": [
+          0.030479441407449875,
+          0.04116283711494756
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.00814971092194421,
+        "range95": [
+          0.007074657708199173,
+          0.009224764135689246
+        ],
+        "improved": 0
+      }
+    }
+  },
+  "128-1000": {
+    "independent": {
+      "difference": {
+        "mean": 0.0001233138065135364,
+        "range95": [
+          -9.99706457582524e-05,
+          0.00034659825878532525
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 3,
+      "mean_bytes_saved": 2048,
+      "four_minus_five": {
+        "mean": 0.06063733789256034,
+        "range95": [
+          0.05319541682832459,
+          0.06807925895679609
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.014456582574213072,
+        "range95": [
+          0.01319008181650048,
+          0.015723083331925663
+        ],
+        "improved": 0
+      }
+    },
+    "shared": {
+      "difference": {
+        "mean": 0.0,
+        "range95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 5,
+      "mean_bytes_saved": 0,
+      "four_minus_five": {
+        "mean": 0.06665645871763051,
+        "range95": [
+          0.05996846817026832,
+          0.07334444926499271
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.018364795492491127,
+        "range95": [
+          0.01756327083417088,
+          0.019166320150811374
+        ],
+        "improved": 0
+      }
+    }
+  },
+  "128-2000": {
+    "independent": {
+      "difference": {
+        "mean": 0.0,
+        "range95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 5,
+      "mean_bytes_saved": 0,
+      "four_minus_five": {
+        "mean": 0.07390626082382674,
+        "range95": [
+          0.06742742173982533,
+          0.08038509990782816
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.018286290076164134,
+        "range95": [
+          0.017514792019741463,
+          0.019057788132586805
+        ],
+        "improved": 0
+      }
+    },
+    "shared": {
+      "difference": {
+        "mean": 0.0,
+        "range95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 5,
+      "mean_bytes_saved": 0,
+      "four_minus_five": {
+        "mean": 0.11617207498586798,
+        "range95": [
+          0.1063962090157201,
+          0.12594794095601586
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.02974422817588742,
+        "range95": [
+          0.028110940291124382,
+          0.03137751606065046
+        ],
+        "improved": 0
+      }
+    }
+  },
+  "128-4000": {
+    "independent": {
+      "difference": {
+        "mean": 0.0,
+        "range95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 5,
+      "mean_bytes_saved": 0,
+      "four_minus_five": {
+        "mean": 0.08839143143015882,
+        "range95": [
+          0.08083520525839215,
+          0.09594765760192549
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.021078704283794814,
+        "range95": [
+          0.01873598515723705,
+          0.02342142341035258
+        ],
+        "improved": 0
+      }
+    },
+    "shared": {
+      "difference": {
+        "mean": 0.0,
+        "range95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 5,
+      "mean_bytes_saved": 0,
+      "four_minus_five": {
+        "mean": 0.1623493684722007,
+        "range95": [
+          0.15387739053762944,
+          0.17082134640677193
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.038803702967621145,
+        "range95": [
+          0.03654502708031989,
+          0.0410623788549224
+        ],
+        "improved": 0
+      }
+    }
+  },
+  "256-1000": {
+    "independent": {
+      "difference": {
+        "mean": 0.0005732682143877454,
+        "range95": [
+          -0.0003274172580212282,
+          0.001473953686796719
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 2,
+      "mean_bytes_saved": 27852.8,
+      "four_minus_five": {
+        "mean": 0.025365569037650103,
+        "range95": [
+          0.02274589813755235,
+          0.027985239937747857
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.006549339483278516,
+        "range95": [
+          0.00570944834335883,
+          0.0073892306231982015
+        ],
+        "improved": 0
+      }
+    },
+    "shared": {
+      "difference": {
+        "mean": 0.0,
+        "range95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 5,
+      "mean_bytes_saved": 0,
+      "four_minus_five": {
+        "mean": 0.041060789523022036,
+        "range95": [
+          0.038602430345041,
+          0.04351914870100307
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.01077740892888901,
+        "range95": [
+          0.00964373436888894,
+          0.01191108348888908
+        ],
+        "improved": 0
+      }
+    }
+  },
+  "256-2000": {
+    "independent": {
+      "difference": {
+        "mean": 0.0003423025994256701,
+        "range95": [
+          -0.00022792226458490886,
+          0.000912527463436249
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 2,
+      "mean_bytes_saved": 14745.6,
+      "four_minus_five": {
+        "mean": 0.02777260317167558,
+        "range95": [
+          0.02580075022431078,
+          0.02974445611904038
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.006911100928785441,
+        "range95": [
+          0.005831919758039849,
+          0.007990282099531032
+        ],
+        "improved": 0
+      }
+    },
+    "shared": {
+      "difference": {
+        "mean": 0.0,
+        "range95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 5,
+      "mean_bytes_saved": 0,
+      "four_minus_five": {
+        "mean": 0.05144561553427609,
+        "range95": [
+          0.04830132724180068,
+          0.054589903826751496
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.013340030077562482,
+        "range95": [
+          0.01212997968684821,
+          0.014550080468276754
+        ],
+        "improved": 0
+      }
+    }
+  },
+  "256-4000": {
+    "independent": {
+      "difference": {
+        "mean": 0.00010653508844371551,
+        "range95": [
+          -0.0001892063170760387,
+          0.0004022764939634697
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 4,
+      "mean_bytes_saved": 6553.6,
+      "four_minus_five": {
+        "mean": 0.03247854502527629,
+        "range95": [
+          0.030022766920878737,
+          0.034934323129673844
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.008426657483097743,
+        "range95": [
+          0.007376259839874679,
+          0.009477055126320808
+        ],
+        "improved": 0
+      }
+    },
+    "shared": {
+      "difference": {
+        "mean": 0.0,
+        "range95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 5,
+      "mean_bytes_saved": 0,
+      "four_minus_five": {
+        "mean": 0.06670612483983751,
+        "range95": [
+          0.06286623219635153,
+          0.0705460174833235
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.0161844555194099,
+        "range95": [
+          0.014505276358224276,
+          0.017863634680595524
+        ],
+        "improved": 0
+      }
+    }
+  },
+  "256-8000": {
+    "independent": {
+      "difference": {
+        "mean": 0.00026340633109711575,
+        "range95": [
+          -0.00032510495152798823,
+          0.0008519176137222197
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 3,
+      "mean_bytes_saved": 8192,
+      "four_minus_five": {
+        "mean": 0.04225548450199819,
+        "range95": [
+          0.040294505906409345,
+          0.04421646309758703
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.010565064620004483,
+        "range95": [
+          0.009596424610141766,
+          0.011533704629867199
+        ],
+        "improved": 0
+      }
+    },
+    "shared": {
+      "difference": {
+        "mean": 0.0,
+        "range95": [
+          0.0,
+          0.0
+        ],
+        "improved": 0
+      },
+      "uniform5_copies": 5,
+      "mean_bytes_saved": 0,
+      "four_minus_five": {
+        "mean": 0.08174566317447862,
+        "range95": [
+          0.07808295822777726,
+          0.08540836812117998
+        ],
+        "improved": 0
+      },
+      "five_minus_full": {
+        "mean": 0.020028819971421984,
+        "range95": [
+          0.018640176007035738,
+          0.02141746393580823
+        ],
+        "improved": 0
+      }
+    }
+  }
+}

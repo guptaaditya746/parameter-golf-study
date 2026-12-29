@@ -5,3 +5,9 @@
 At 4,000 steps for independent width-128 models the following mean test bits per byte were measured after reloading each representation. fp32 1.99180, uniform4 2.10127, uniform5 2.01288, adaptive 2.01288. Adaptive beat five bits in 0 of five seeds. Mean serialized payloads were 458,485 and 458,485 bytes, respectively.
 
 Use the [study instructions](study.md) and run the small grid. The score uses WikiText-2 raw test bytes. The smoke trial of three updates tested inference and volume accounting. It is excluded from all study tables. All states are paired with the original training run and checked against its reference score before inclusion. Four CPU tests cover duplicate splits, causal masking, uniform loss and packing. See the [paired comparison](../results/study.md). The [official task](https://github.com/openai/parameter-golf) counts a complete artifact trained on FineWeb. These small payloads require a separate decoder.
+
+## Width replication
+
+Across 80 matched checkpoints, adaptive allocation reproduced the uniform five-bit result and size 64 times. The 16 mean differences ranged from +0.000000 to +0.000818 bits per byte. Ties cannot support a strict improvement. Single-matrix penalties often favor promoting every matrix when the budget allows it.
+
+All paired states passed reference-score and payload checks. Each of 16 contrasts uses five independent initializations. Small and wide models reuse the same underlying corpus. One study compares decoded test loss under a common payload ceiling. Its intervals describe seed dispersion conditional on this split. Run both commands from [the study design](study.md). Execute `python scripts/paired.py` and `python scripts/plot_study.py` from the repository root with Matplotlib 3.10.8. The [run table](../results/study.md) reports paired 95% intervals.

@@ -33,3 +33,7 @@ At 4,000 steps for independent width-128 models the following mean test bits per
 Check the same decision at a second width. If the calibration-based ordering fails, compare independent penalties to joint loss changes before enlarging the model.
 
 ![Five-seed budget ladder](../docs/figures/study.png)
+
+## Width replication
+
+Across 80 matched checkpoints, adaptive allocation reproduced the uniform five-bit result and size 64 times. The 16 mean differences ranged from +0.000000 to +0.000818 bits per byte. Ties cannot support a strict improvement. Single-matrix penalties often favor promoting every matrix when the budget allows it.
