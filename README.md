@@ -1,44 +1,66 @@
-# Parameter Golf Study
+# Parameter Golf study
 
 [Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
 
-**How much language modelling quality fits in a fixed byte and time budget?**
+**Question.** How much language-model quality fits in a fixed number of stored bytes?
 
-The original challenge targets a 16 MB artifact and under ten minutes on eight H100s. FineWeb validation uses bits per byte. The demo converts summed natural-log loss to bits per original byte and accounts for code and model bytes.
+**Answer so far.** I tested one idea: start every weight matrix at 4 bits and give a fifth bit to each matrix that rounding to 4 bits makes worse (**adaptive precision**), never storing more than plain 5-bit. **It never beat plain 5-bit.** On small WikiText models it chose the same layout in 64 of 80 cases and was slightly worse in the other 16. On FineWeb (3 seeds) the difference was +0.00005 bits per byte [-0.00008, +0.00017], an interval that includes zero, while storing up to 1% fewer bytes.
 
-**Status** · CPU demonstration with synthetic inputs. Official evaluation pending.
+The bigger lesson is the trade-off itself: 5-bit weights cost **+0.005 bits per byte** against full precision while storing **6.2x less**. Dropping to 4-bit costs another +0.020.
 
-## Quick start
+![Stored size versus score for each precision on FineWeb](docs/figures/transfer.png)
 
-Use Python 3.11 or newer from the repository root. The demo and tests use the standard library.
+> **Read this first.** Sizes count the stored weights only, not the decoder code the real challenge also charges for. Training used one FineWeb shard on one A100 MIG slice, not the challenge's 8 x H100 in ten minutes, so this is not a challenge score. The WikiText models are the same 80 checkpoints trained in the `marin-speedrun` study. A follow-up with an exact size budget stopped mid-run and has no complete result.
 
-```bash
-python scripts/demo.py
-python -m unittest discover -s tests -v
+## How adaptive precision works
+
+```mermaid
+flowchart LR
+    A["Trained model"] --> B["Round one matrix<br/>to 4 bits"]
+    B --> C["Loss increase on<br/>calibration text"]
+    C --> E["5 bits for every matrix<br/>that rounding hurt,<br/>4 bits for the rest"]
+    E --> F["Pack, reload,<br/>score validation text"]
 ```
 
-The demo prints JSON. The [saved example](results/demo.json) is reproducible without a GPU or a dataset download.
+Why it tied: almost every matrix was hurt by rounding, so almost every matrix got its fifth bit, and the result was plain 5-bit again. Matrices that rounding did not hurt stayed at 4 bits, which saved a few bytes but cost a little accuracy.
 
-## First experiment
+## Results
 
-Pin the reference commit, tokenizer and validation shards. Verify the byte count against the reference evaluator. Record compressed weights, decoder code and every required artifact.
+FineWeb, 11.6M-parameter model, mean of 3 seeds, scored after decoding the stored weights:
 
-[Run plan](docs/PLAN.md) · [Ideas log](docs/ideas-log.md) · [Learning notes](NOTES.md) · [Results](results/README.md)
+| Precision | Stored weights (MB) | Validation bits per byte | vs 5-bit |
+|---|--:|--:|--:|
+| Full precision (32-bit) | 46.52 | 1.67831 | -0.00493 |
+| 4-bit everywhere | 6.02 | 1.70287 | +0.01962 |
+| 5-bit everywhere | 7.47 | 1.68324 | reference |
+| Adaptive bits per matrix | 7.44 | 1.68329 | +0.00005 |
 
-[Project page](https://github.com/openai/parameter-golf) · [Technical reference](https://github.com/openai/parameter-golf)
+Adaptive won 0 of 3 seed pairs. Each score covers 62,021,632 validation tokens (151,080,363 bytes).
 
-## Small-model allocation under a five-bit cap
+![Adaptive minus 5-bit on the WikiText models](docs/figures/study.png)
 
-At 4,000 steps for independent width-128 models the following mean test bits per byte were measured after reloading each representation. fp32 1.99180, uniform4 2.10127, uniform5 2.01288, adaptive 2.01288. Adaptive beat five bits in 0 of five seeds. Mean serialized payloads were 458,485 and 458,485 bytes, respectively. [Measurements](results/study.json) · [Run instructions](docs/experiment-log.md) · [Cluster guide](docs/slurm-guide.md)
+[FineWeb table](results/transfer.md) · [WikiText table](results/study.md) · [Raw numbers](results/) · [FineWeb protocol](docs/transfer.md) · [Exact-budget follow-up](docs/allocation.md)
 
-## Width replication
+## What this teaches
 
-Across 80 matched checkpoints, adaptive allocation reproduced the uniform five-bit result and size 64 times. The 16 mean differences ranged from +0.000000 to +0.000818 bits per byte. Ties cannot support a strict improvement. Single-matrix penalties often favor promoting every matrix when the budget allows it.
+- **Bits per byte** is loss in nats divided by ln 2 and by the number of original text bytes, so different tokenizers can be compared fairly.
+- **Quantisation is a size-quality trade-off.** Measure it after decoding, with every stored byte counted.
+- **A greedy rule can collapse into the baseline.** Check whether the "new" method actually picked anything different.
 
-## FineWeb seed reports
+## Open work
 
-[Scores and sizes](results/transfer.md) · [Single-shard training](docs/transfer.md) · [Exact payload allocation](docs/allocation.md). These scores cover the available completed seeds on one MIG device. The protocol targets three.
+- Finish the exact-budget comparison (dynamic programme over 4, 5 and 6 bits, with a shuffled-layout control). It stopped on SIGTERM during seed 1.
+- Count decoder code and test a full challenge-style artifact.
 
-## One-shard transfer to FineWeb
+## Try it
 
-Each of three seeds trained on 98.304 million FineWeb targets. Decoded losses averaged 1.67831 bits per byte at full precision, 1.70287 at four bits, 1.68324 at five and 1.68329 under the adaptive policy. The paired change versus uniform five bits was +0.000048 with a 95% seed interval of [-0.000075, +0.000170]. Adaptive won 0 pairs. Each arm used 62,021,632 validation targets with 151,080,363 decoded target bytes. [Measurements](results/transfer.json) · [Run instructions](docs/experiment-log.md) · [Cluster guide](docs/slurm-guide.md)
+```bash
+python -m unittest discover -s tests -v   # standard library only
+python scripts/demo.py                    # tiny made-up example, prints JSON
+```
+
+Redraw the new chart from the saved results (needs matplotlib): `python scripts/plot_transfer.py`
+
+[Run plan](docs/PLAN.md) · [Ideas log](docs/ideas-log.md) · [Experiment log](docs/experiment-log.md) · [Findings](docs/findings.md) · [Next steps](docs/next-steps.md) · [Learning notes](NOTES.md) · [Cluster guide](docs/slurm-guide.md)
+
+[Parameter Golf](https://github.com/openai/parameter-golf) · [Sources](NOTICE.md)

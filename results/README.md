@@ -1,6 +1,16 @@
 # Results
 
-[demo.json](demo.json) contains synthetic CPU diagnostics. Official benchmark results are pending.
+| File | What it holds |
+|---|---|
+| [study.json](study.json) | The 80 WikiText checkpoints re-scored at full precision, 4-bit, 5-bit and adaptive precision. |
+| [study.md](study.md) | Adaptive minus 5-bit as a paired table. |
+| [paired.json](paired.json) | Paired differences per width and budget. |
+| [transfer.json](transfer.json) | FineWeb runs: 3 seeds x 4 precisions, sizes, scores and bit layouts. |
+| [transfer.md](transfer.md) | The FineWeb runs as a table. |
+| [inputs.json](inputs.json) | Pinned FineWeb input files with hashes. |
+| [demo.json](demo.json) | Output of the tiny made-up CPU demo. CI checks it still matches. |
+
+None of these is an official competition score. The main [README](../README.md) explains each result and its limits.
 
 ## Run record
 
