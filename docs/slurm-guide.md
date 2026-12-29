@@ -21,3 +21,11 @@ On EXIT, INT or TERM stop dispatch, save completed work, terminate the owned wor
 ## Local entry point
 
 From a private node-local checkout inside a dedicated existing Slurm step with at least two CPUs, set LOCAL_PYTHON to the absolute staged interpreter path. Start with `bash scripts/allocated.sh scripts/demo.py`. Supply the study script and its arguments in the same position for a measured run. Inspect runs/jobs.jsonl and the named log. The wrapper uses GNU timeout to contain a foreground process group. Checkpoint support depends on the selected script. The operator owns the single verified copier described above.
+
+## Fit for this allocation
+
+Rank 2 of eight for expected research value within the current budget. Byte models and calibration probes fit the slice. The [full run](https://github.com/openai/parameter-golf) uses FineWeb and eight H100s.
+
+The scheduler reported a single six-hour step. Local staging used a private tmpfs directory, an existing Torch 2.4.0 CUDA 12.4 environment and a two-thread default. Allow space for both scratch and resident memory on tmpfs. The first Torch import needed torchgen and functorch added to staging. Keep those with the interpreter. Revalidate CUDA visibility and current storage for each run.
+
+For optional aggregate logging, use a staged wandb 0.26 environment and run `python scripts/offline_metrics.py results/FILE.json` against a reviewed JSON file. Keep WANDB_DIR, WANDB_DATA_DIR, WANDB_CONFIG_DIR and WANDB_CACHE_DIR local. The exporter reads completed measurements and records numeric fields offline. Keep the tracking store private.
