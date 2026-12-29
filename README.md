@@ -1,5 +1,7 @@
 # Parameter Golf Study
 
+[Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
+
 **How much language modelling quality fits in a fixed byte and time budget?**
 
 The original challenge targets a 16 MB artifact and under ten minutes on eight H100s. FineWeb validation uses bits per byte. The demo converts summed natural-log loss to bits per original byte and accounts for code and model bytes.

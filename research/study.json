@@ -1,0 +1,15 @@
+{
+  "project": "parameter-golf-study",
+  "title": "Mixed-precision compression",
+  "parameter": "minimum layer precision in bits",
+  "grid": [
+    2,
+    3,
+    4
+  ],
+  "metric": "bits per byte",
+  "direction": "min",
+  "group": "training seed",
+  "baseline": "uniform quantisation",
+  "candidate": "sensitivity-aware allocation"
+}

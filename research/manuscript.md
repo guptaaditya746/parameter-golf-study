@@ -1,0 +1,27 @@
+# Mixed-precision compression — working manuscript
+
+## Abstract
+
+Layer sensitivity motivates nonuniform precision. The challenge also charges for the information needed to reconstruct the model. We propose a paired study of sensitivity-aware allocation against uniform quantisation. The primary question is whether the change improves bits per byte on unseen groups.
+
+## Methods
+
+Choose sensitive layers on calibration text. Use equal training time and enforce the total artifact cap before ranking on development text. The proposed search varies minimum layer precision in bits over 2, 3, 4. We select the best mean development gain, resolving ties by the listed order. Each training seed contributes equally to the exploratory estimate.
+
+Divide summed negative log likelihood in nats by ln(2) times the original byte count. Evaluate the reloaded artifact.
+
+## Planned results
+
+| Comparison | Independent groups | Reference | Candidate | Signed gain | Interval |
+| --- | --- | --- | --- | --- | --- |
+| bits per byte | pending | pending | pending | pending | pending |
+
+Figure 1 will show the held-out paired gain with a zero reference line. Report the study-specific checks alongside the [replay report](REMOTE.md). Keep synthetic controls separate from measured evidence.
+
+## Limitations
+
+A codebook can erase apparent savings. Count metadata and decoding code and test reconstruction from a clean directory. The development search adds selection uncertainty. The group bootstrap conditions on the already selected setting. Report how many groups were available and whether confirmation used genuinely fresh data.
+
+## Reference
+
+[HAWQ mixed precision](https://arxiv.org/abs/1905.03696)
