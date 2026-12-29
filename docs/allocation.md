@@ -20,3 +20,9 @@ python scripts/mixed.py "$DATA" "$SCRATCH" "$OUT"
 ```
 
 Keep one output directory per version. The script reuses completed arms if the input configuration and study code match. The uniform control is read from the paired training report. These contrasts share data and weights with the first study.
+
+## Audit and decision
+
+Run `python scripts/report_mixed.py "$SCRATCH" "$OUT"` after evaluation. It reconstructs the optimization from the logged calibration costs, checks the stored payload and scored denominators, and verifies that the shuffle preserves the precision counts within each matrix size. It also checks the uniform control against each original training report. To resume, retain the original script bytes, training reports, checkpoints and completed arm files.
+
+In results/mixed.json, delta is mixed minus control in validation bits per byte. A negative value favors mixed. Predicted deltas use sums of isolated calibration losses. Their discrepancy from measured deltas includes both interactions and the change in text. The paired t intervals across three initializations use two degrees of freedom and describe only seed variation. The primary decision uses all six strict comparisons. There is one shuffle per seed, so variability over alternative shuffles remains unknown.
