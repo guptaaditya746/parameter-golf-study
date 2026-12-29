@@ -38,3 +38,7 @@ Across 80 matched checkpoints, adaptive allocation reproduced the uniform five-b
 ## FineWeb seed reports
 
 [Scores and sizes](results/transfer.md) · [Single-shard training](docs/transfer.md) · [Exact payload allocation](docs/allocation.md). These scores cover the available completed seeds on one MIG device. The protocol targets three.
+
+## One-shard transfer to FineWeb
+
+Each of three seeds trained on 98.304 million FineWeb targets. Decoded losses averaged 1.67831 bits per byte at full precision, 1.70287 at four bits, 1.68324 at five and 1.68329 under the adaptive policy. The paired change versus uniform five bits was +0.000048 with a 95% seed interval of [-0.000075, +0.000170]. Adaptive won 0 pairs. Each arm used 62,021,632 validation targets with 151,080,363 decoded target bytes. [Measurements](results/transfer.json) · [Run instructions](docs/experiment-log.md) · [Cluster guide](docs/slurm-guide.md)
