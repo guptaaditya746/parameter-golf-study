@@ -1,0 +1,257 @@
+{
+  "rows": [
+    {
+      "seed": 0,
+      "payload": 7468422,
+      "tokens": 62021632,
+      "bytes_scored": 151080363,
+      "bpb": {
+        "mixed": 1.6809727233252523,
+        "shuffle": 1.6819892638653984,
+        "uniform5": 1.6813501472880303
+      },
+      "delta": {
+        "uniform5": -0.00037742396277806733,
+        "shuffle": -0.0010165405401461047
+      },
+      "predicted_delta": {
+        "uniform5": -0.0017342397668977938,
+        "shuffle": -0.0017495910674718562
+      },
+      "shuffle_changes": 12,
+      "mixed": {
+        "token.weight": 5,
+        "position.weight": 6,
+        "layers.0.self_attn.in_proj_weight": 5,
+        "layers.0.self_attn.out_proj.weight": 6,
+        "layers.0.linear1.weight": 5,
+        "layers.0.linear2.weight": 5,
+        "layers.1.self_attn.in_proj_weight": 4,
+        "layers.1.self_attn.out_proj.weight": 5,
+        "layers.1.linear1.weight": 4,
+        "layers.1.linear2.weight": 4,
+        "layers.2.self_attn.in_proj_weight": 5,
+        "layers.2.self_attn.out_proj.weight": 6,
+        "layers.2.linear1.weight": 5,
+        "layers.2.linear2.weight": 5,
+        "layers.3.self_attn.in_proj_weight": 5,
+        "layers.3.self_attn.out_proj.weight": 5,
+        "layers.3.linear1.weight": 5,
+        "layers.3.linear2.weight": 5,
+        "layers.4.self_attn.in_proj_weight": 5,
+        "layers.4.self_attn.out_proj.weight": 5,
+        "layers.4.linear1.weight": 5,
+        "layers.4.linear2.weight": 5,
+        "layers.5.self_attn.in_proj_weight": 5,
+        "layers.5.self_attn.out_proj.weight": 6,
+        "layers.5.linear1.weight": 5,
+        "layers.5.linear2.weight": 6,
+        "out.weight": 6
+      },
+      "shuffle": {
+        "token.weight": 5,
+        "position.weight": 6,
+        "layers.0.self_attn.in_proj_weight": 4,
+        "layers.0.self_attn.out_proj.weight": 5,
+        "layers.0.linear1.weight": 5,
+        "layers.0.linear2.weight": 5,
+        "layers.1.self_attn.in_proj_weight": 5,
+        "layers.1.self_attn.out_proj.weight": 6,
+        "layers.1.linear1.weight": 4,
+        "layers.1.linear2.weight": 5,
+        "layers.2.self_attn.in_proj_weight": 5,
+        "layers.2.self_attn.out_proj.weight": 5,
+        "layers.2.linear1.weight": 5,
+        "layers.2.linear2.weight": 6,
+        "layers.3.self_attn.in_proj_weight": 5,
+        "layers.3.self_attn.out_proj.weight": 6,
+        "layers.3.linear1.weight": 5,
+        "layers.3.linear2.weight": 5,
+        "layers.4.self_attn.in_proj_weight": 5,
+        "layers.4.self_attn.out_proj.weight": 6,
+        "layers.4.linear1.weight": 5,
+        "layers.4.linear2.weight": 5,
+        "layers.5.self_attn.in_proj_weight": 5,
+        "layers.5.self_attn.out_proj.weight": 5,
+        "layers.5.linear1.weight": 4,
+        "layers.5.linear2.weight": 5,
+        "out.weight": 6
+      }
+    },
+    {
+      "seed": 1,
+      "payload": 7468422,
+      "tokens": 62021632,
+      "bytes_scored": 151080363,
+      "bpb": {
+        "mixed": 1.6868773446807799,
+        "shuffle": 1.6882175540907214,
+        "uniform5": 1.6879048709108584
+      },
+      "delta": {
+        "uniform5": -0.0010275262300785126,
+        "shuffle": -0.0013402094099415063
+      },
+      "predicted_delta": {
+        "uniform5": -0.0013758141545285874,
+        "shuffle": -0.0016744875110561441
+      },
+      "shuffle_changes": 10,
+      "mixed": {
+        "token.weight": 5,
+        "position.weight": 6,
+        "layers.0.self_attn.in_proj_weight": 5,
+        "layers.0.self_attn.out_proj.weight": 6,
+        "layers.0.linear1.weight": 5,
+        "layers.0.linear2.weight": 5,
+        "layers.1.self_attn.in_proj_weight": 4,
+        "layers.1.self_attn.out_proj.weight": 4,
+        "layers.1.linear1.weight": 5,
+        "layers.1.linear2.weight": 5,
+        "layers.2.self_attn.in_proj_weight": 5,
+        "layers.2.self_attn.out_proj.weight": 5,
+        "layers.2.linear1.weight": 5,
+        "layers.2.linear2.weight": 5,
+        "layers.3.self_attn.in_proj_weight": 5,
+        "layers.3.self_attn.out_proj.weight": 4,
+        "layers.3.linear1.weight": 5,
+        "layers.3.linear2.weight": 4,
+        "layers.4.self_attn.in_proj_weight": 5,
+        "layers.4.self_attn.out_proj.weight": 5,
+        "layers.4.linear1.weight": 5,
+        "layers.4.linear2.weight": 5,
+        "layers.5.self_attn.in_proj_weight": 6,
+        "layers.5.self_attn.out_proj.weight": 6,
+        "layers.5.linear1.weight": 5,
+        "layers.5.linear2.weight": 5,
+        "out.weight": 6
+      },
+      "shuffle": {
+        "token.weight": 5,
+        "position.weight": 6,
+        "layers.0.self_attn.in_proj_weight": 4,
+        "layers.0.self_attn.out_proj.weight": 5,
+        "layers.0.linear1.weight": 5,
+        "layers.0.linear2.weight": 5,
+        "layers.1.self_attn.in_proj_weight": 5,
+        "layers.1.self_attn.out_proj.weight": 4,
+        "layers.1.linear1.weight": 5,
+        "layers.1.linear2.weight": 5,
+        "layers.2.self_attn.in_proj_weight": 5,
+        "layers.2.self_attn.out_proj.weight": 6,
+        "layers.2.linear1.weight": 5,
+        "layers.2.linear2.weight": 5,
+        "layers.3.self_attn.in_proj_weight": 5,
+        "layers.3.self_attn.out_proj.weight": 6,
+        "layers.3.linear1.weight": 5,
+        "layers.3.linear2.weight": 5,
+        "layers.4.self_attn.in_proj_weight": 6,
+        "layers.4.self_attn.out_proj.weight": 5,
+        "layers.4.linear1.weight": 5,
+        "layers.4.linear2.weight": 5,
+        "layers.5.self_attn.in_proj_weight": 5,
+        "layers.5.self_attn.out_proj.weight": 4,
+        "layers.5.linear1.weight": 5,
+        "layers.5.linear2.weight": 4,
+        "out.weight": 6
+      }
+    },
+    {
+      "seed": 2,
+      "payload": 7468422,
+      "tokens": 62021632,
+      "bytes_scored": 151080363,
+      "bpb": {
+        "mixed": 1.6803947883501134,
+        "shuffle": 1.6814716802538596,
+        "uniform5": 1.6804655935958452
+      },
+      "delta": {
+        "uniform5": -7.08052457318864e-05,
+        "shuffle": -0.0010768919037462688
+      },
+      "predicted_delta": {
+        "uniform5": -0.0010156828420959663,
+        "shuffle": -0.0015007874571393298
+      },
+      "shuffle_changes": 12,
+      "mixed": {
+        "token.weight": 6,
+        "position.weight": 6,
+        "layers.0.self_attn.in_proj_weight": 5,
+        "layers.0.self_attn.out_proj.weight": 5,
+        "layers.0.linear1.weight": 5,
+        "layers.0.linear2.weight": 5,
+        "layers.1.self_attn.in_proj_weight": 4,
+        "layers.1.self_attn.out_proj.weight": 4,
+        "layers.1.linear1.weight": 4,
+        "layers.1.linear2.weight": 5,
+        "layers.2.self_attn.in_proj_weight": 5,
+        "layers.2.self_attn.out_proj.weight": 5,
+        "layers.2.linear1.weight": 5,
+        "layers.2.linear2.weight": 4,
+        "layers.3.self_attn.in_proj_weight": 6,
+        "layers.3.self_attn.out_proj.weight": 6,
+        "layers.3.linear1.weight": 5,
+        "layers.3.linear2.weight": 5,
+        "layers.4.self_attn.in_proj_weight": 6,
+        "layers.4.self_attn.out_proj.weight": 5,
+        "layers.4.linear1.weight": 6,
+        "layers.4.linear2.weight": 4,
+        "layers.5.self_attn.in_proj_weight": 5,
+        "layers.5.self_attn.out_proj.weight": 6,
+        "layers.5.linear1.weight": 5,
+        "layers.5.linear2.weight": 5,
+        "out.weight": 5
+      },
+      "shuffle": {
+        "token.weight": 6,
+        "position.weight": 6,
+        "layers.0.self_attn.in_proj_weight": 6,
+        "layers.0.self_attn.out_proj.weight": 5,
+        "layers.0.linear1.weight": 5,
+        "layers.0.linear2.weight": 5,
+        "layers.1.self_attn.in_proj_weight": 5,
+        "layers.1.self_attn.out_proj.weight": 6,
+        "layers.1.linear1.weight": 5,
+        "layers.1.linear2.weight": 5,
+        "layers.2.self_attn.in_proj_weight": 5,
+        "layers.2.self_attn.out_proj.weight": 4,
+        "layers.2.linear1.weight": 5,
+        "layers.2.linear2.weight": 4,
+        "layers.3.self_attn.in_proj_weight": 4,
+        "layers.3.self_attn.out_proj.weight": 5,
+        "layers.3.linear1.weight": 5,
+        "layers.3.linear2.weight": 6,
+        "layers.4.self_attn.in_proj_weight": 6,
+        "layers.4.self_attn.out_proj.weight": 6,
+        "layers.4.linear1.weight": 5,
+        "layers.4.linear2.weight": 4,
+        "layers.5.self_attn.in_proj_weight": 5,
+        "layers.5.self_attn.out_proj.weight": 5,
+        "layers.5.linear1.weight": 5,
+        "layers.5.linear2.weight": 4,
+        "out.weight": 5
+      }
+    }
+  ],
+  "paired": {
+    "uniform5": {
+      "mean": -0.0004919184795294888,
+      "seed_interval": [
+        -0.0017054916706575,
+        0.0007216547115985226
+      ],
+      "wins": 3
+    },
+    "shuffle": {
+      "mean": -0.0011445472846112932,
+      "seed_interval": [
+        -0.001572102862475841,
+        -0.0007169917067467453
+      ],
+      "wins": 3
+    }
+  },
+  "advance": true
+}

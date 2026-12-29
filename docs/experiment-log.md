@@ -21,3 +21,11 @@ Each of three seeds trained on 98.304 million FineWeb targets. Decoded losses av
 ## Allocation closeout
 
 The research step closed when the five-hour Codex allowance reached the reserved 5%. Slurm still had time available. One existing allocation served all eight studies. The work stopped before additional training. All three one-shard seeds and their four original precision arms finished. The later exact allocation comparison stopped on SIGTERM during seed 1 after the mixed arm. No complete comparison against the shuffle is available. The acceptance criterion remains unresolved. The local resume path requires the saved training folders.
+
+## Mixed precision at equal size
+
+**At exactly 7,468,422 bytes, choosing four, five or six bits per matrix beat both controls on all three FineWeb seeds.** Compared with five bits everywhere the mean gain was 0.000492 bits per byte (0.029%). On a further 1,629,696 unused targets, mixed precision beat five bits on two seeds. The placement mattered more consistently than the choice to mix precisions.
+
+Resumed from the three local step-3,000 checkpoints. The analysis hash matched the archived seed 1 mixed score. Completed the missing shuffled evaluation and the other two pairs. The [fresh replay](../results/resume.json) exactly matched the saved score. The audit reconstructed the allocation, random permutation, scored counts, and stored size. Added a post-hoc check using the unused tail with fixed layouts. All comparisons share the same training runs.
+
+[Study table](../results/mixed.md) · [Protocol](../docs/allocation.md)

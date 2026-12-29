@@ -26,3 +26,16 @@ Keep one output directory per version. The script reuses completed arms if the i
 Run `python scripts/report_mixed.py "$SCRATCH" "$OUT"` after evaluation. It reconstructs the optimization from the logged calibration costs, checks the stored payload and scored denominators, and verifies that the shuffle preserves the precision counts within each matrix size. It also checks the uniform control against each original training report. To resume, retain the original script bytes, training reports, checkpoints and completed arm files.
 
 In results/mixed.json, delta is mixed minus control in validation bits per byte. A negative value favors mixed. Predicted deltas use sums of isolated calibration losses. Their discrepancy from measured deltas includes both interactions and the change in text. The paired t intervals across three initializations use two degrees of freedom and describe only seed variation. The primary decision uses all six strict comparisons. There is one shuffle per seed, so variability over alternative shuffles remains unknown.
+
+## Replay and sensitivity
+
+Use the same states as the primary run. From the repository root, run the following in sequence under the existing wrapper on one slice. Use a fresh private output folder per study version. The byte language model module imports PyArrow. Stage that package with Torch, NumPy and SentencePiece.
+
+```bash
+python scripts/report_mixed.py "$SCRATCH" "$OUT"
+python scripts/plot_mixed.py
+python scripts/check_resume.py "$DATA" "$SCRATCH" "$OUT"
+python scripts/check_tail.py "$DATA" "$SCRATCH" "$OUT"
+```
+
+The independent replay reconstructs the saved seed 1 mixed layout from its FP32 checkpoint. All five metrics must compare exactly to pass the replay check on this stack. The exploratory tail check uses the saved widths from results/mixed.json, skipping all trained targets, 128 calibration windows and a one-window gap. It scores all remaining complete windows with the original byte accounting. Keep the validation decision independent of this secondary diagnostic.

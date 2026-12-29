@@ -20,6 +20,10 @@ Each of three seeds trained on 98.304 million FineWeb targets. Decoded losses av
 
 Report the selected matrix layouts alongside prediction errors. Compare an actual rate-distortion curve with promotion under an equal upper bound. Reserve new validation data before choosing a rule.
 
-## Resume point
+## Mixed precision at equal size
 
-The research step closed when the five-hour Codex allowance reached the reserved 5%. Slurm still had time available. One existing allocation served all eight studies. The work stopped before additional training. All three one-shard seeds and their four original precision arms finished. The later exact allocation comparison stopped on SIGTERM during seed 1 after the mixed arm. No complete comparison against the shuffle is available. The acceptance criterion remains unresolved. The local resume path requires the saved training folders.
+**At exactly 7,468,422 bytes, choosing four, five or six bits per matrix beat both controls on all three FineWeb seeds.** Compared with five bits everywhere the mean gain was 0.000492 bits per byte (0.029%). On a further 1,629,696 unused targets, mixed precision beat five bits on two seeds. The placement mattered more consistently than the choice to mix precisions.
+
+The strict validation criterion was met. Keep the same calibration and size rules. Test new training shards and seeds, add multiple shuffles per seed, and include decoder code and runtime before judging challenge feasibility.
+
+[Study table](../results/mixed.md) · [Protocol](../docs/allocation.md)

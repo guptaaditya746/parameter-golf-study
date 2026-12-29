@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import statistics
+import random
 
 from allocation import choose
 
@@ -51,11 +52,29 @@ def audit(result, reference):
         raise ValueError("shuffle changed size groups")
     if sum(sizes[k]*(b-5) for k,b in layouts["mixed"].items()):
         raise ValueError("matrix budget mismatch")
+    rng = random.Random(config["seed"])
+    for size in sorted(set(sizes.values())):
+        names = [name for name,n in sizes.items() if n == size]
+        expected = [best[name] for name in names]
+        rng.shuffle(expected)
+        if expected != [layouts["shuffle"][name] for name in names]:
+            raise ValueError("unexpected shuffle for this seed")
+    changed = sum(b != layouts["shuffle"][k] for k,b in best.items())
+    # Rebuild the header and count packed weights, row scales and full vectors.
+    for arm in arms.values():
+        stored = 4 + len(json.dumps(arm["layout"], sort_keys=True).encode())
+        for name, p in model.named_parameters():
+            bits = arm["layout"][name]
+            stored += (bits*p.numel()+7)//8
+            if bits != 32:
+                stored += 4*p.shape[0]
+        if stored != arm["payload"]:
+            raise ValueError("serialized size mismatch")
     delta = {key: arms["mixed"]["bpb"] - arms[key]["bpb"] for key in ("uniform5","shuffle")}
     return dict(seed=config["seed"], payload=baseline["payload"], tokens=baseline["tokens"],
                 bytes_scored=baseline["bytes"], bpb={k:v["bpb"] for k,v in arms.items()},
                 delta=delta, predicted_delta={k:predicted["mixed"]-predicted[k] for k in delta},
-                shuffle_changes=sum(b!=layouts["shuffle"][k] for k,b in best.items()),
+                shuffle_changes=changed,
                 mixed=best, shuffle=layouts["shuffle"])
 
 

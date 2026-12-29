@@ -15,3 +15,7 @@ None of these is an official competition score. The main [README](../README.md) 
 ## Run record
 
 Save one Markdown report per run with its date, commit, configuration, seed, data revision, split, evaluator, hardware, elapsed time, reference score, candidate score, uncertainty and conclusion. Keep raw outputs in `runs/`.
+
+## Fixed payloads
+
+The [comparison](mixed.md) links the [scores and matrix widths](mixed.json), [interrupted arm replay](resume.json) and [unused tail diagnostic](tail.json). Regenerate the chart with `python scripts/plot_mixed.py` from the repository root.

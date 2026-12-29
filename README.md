@@ -4,13 +4,21 @@
 
 **Question.** How much language-model quality fits in a fixed number of stored bytes?
 
-**Answer so far.** I tested one idea: start every weight matrix at 4 bits and give a fifth bit to each matrix that rounding to 4 bits makes worse (**adaptive precision**), never storing more than plain 5-bit. **It never beat plain 5-bit.** On small WikiText models it chose the same layout in 64 of 80 cases and was slightly worse in the other 16. On FineWeb (3 seeds) the difference was +0.00005 bits per byte [-0.00008, +0.00017], an interval that includes zero, while storing up to 1% fewer bytes.
+**At exactly 7,468,422 bytes, choosing four, five or six bits per matrix beat both controls on all three FineWeb seeds.** Compared with five bits everywhere the mean gain was 0.000492 bits per byte (0.029%). On a further 1,629,696 unused targets, mixed precision beat five bits on two seeds. The placement mattered more consistently than the choice to mix precisions.
+
+[Per-seed comparisons](results/mixed.md) · [Layouts and scores](results/mixed.json) · [Held-out tail](results/tail.json) · [Replay](results/resume.json)
+
+![Paired changes across all three seeds](docs/figures/mixed.svg)
+
+### Earlier adaptive precision study
+
+I tested one idea: start every weight matrix at 4 bits and give a fifth bit to each matrix that rounding to 4 bits makes worse (**adaptive precision**), never storing more than plain 5-bit. **It never beat plain 5-bit.** On small WikiText models it chose the same layout in 64 of 80 cases and was slightly worse in the other 16. On FineWeb (3 seeds) the difference was +0.00005 bits per byte [-0.00008, +0.00017], an interval that includes zero, while storing up to 1% fewer bytes.
 
 The bigger lesson is the trade-off itself: 5-bit weights cost **+0.005 bits per byte** against full precision while storing **6.2x less**. Dropping to 4-bit costs another +0.020.
 
 ![Stored size versus score for each precision on FineWeb](docs/figures/transfer.png)
 
-> **Read this first.** Sizes count the stored weights only, not the decoder code the real challenge also charges for. Training used one FineWeb shard on one A100 MIG slice, not the challenge's 8 x H100 in ten minutes, so this is not a challenge score. The WikiText models are the same 80 checkpoints trained in the `marin-speedrun` study. A follow-up with an exact size budget stopped mid-run and has no complete result.
+> **Read this first.** Sizes count the stored weights only, not the decoder code the real challenge also charges for. Training used one FineWeb shard on one A100 MIG slice, not the challenge's 8 x H100 in ten minutes, so this is not a challenge score. The WikiText models are the same 80 checkpoints trained in the `marin-speedrun` study.
 
 ## How adaptive precision works
 
@@ -49,7 +57,7 @@ Adaptive won 0 of 3 seed pairs. Each score covers 62,021,632 validation tokens (
 
 ## Open work
 
-- Finish the exact-budget comparison (dynamic programme over 4, 5 and 6 bits, with a shuffled-layout control). It stopped on SIGTERM during seed 1.
+- Test the frozen mixed rule on new shards and report decoder bytes and decode time.
 - Count decoder code and test a full challenge-style artifact.
 
 ## Try it
