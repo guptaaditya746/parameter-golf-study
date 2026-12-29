@@ -1,0 +1,21 @@
+{
+  "id": "willdepueoai/parameter-golf",
+  "revision": "a85b0e6035c3c94bc23685a07c81a8f3bf89db80",
+  "files": {
+    "sp.model": {
+      "path": "datasets/tokenizers/fineweb_1024_bpe.model",
+      "sha256": "4f5e8adb109c66b4886963bc75a7befd73bda36d27fd7102df8e9e66503b0e2a",
+      "bytes": 254483
+    },
+    "dev.bin": {
+      "path": "datasets/datasets/fineweb10B_sp1024/fineweb_val_000000.bin",
+      "sha256": "4860ad80c0516a150b6917ee9ed17be5d27a0726a0b44ba9fe28c323b527c86f",
+      "bytes": 124044716
+    },
+    "train.bin": {
+      "path": "datasets/datasets/fineweb10B_sp1024/fineweb_train_000000.bin",
+      "sha256": "afadf92015bbb3d5f2f51173132a191a2e4567ff33a67cc0ea4b00aed5c9bbcf",
+      "bytes": 200001024
+    }
+  }
+}
