@@ -2,25 +2,83 @@
 
 ## To try
 
-Start with the [reference run](PLAN.md). Freeze the comparison before tuning and use paired measurements on held-out examples.
+So far we studied how to store weights in fewer bits. Mixed 4/5/6 bits beat plain 5 bits by 0.000492 bits per byte. But our model uses only 7.47 MB of weight storage, and the real task allows **16,000,000 bytes for code plus compressed model**, with training under 10 minutes on 8×H100 ([rules](https://github.com/openai/parameter-golf)). The challenge ran March 18 to April 30, 2026, so we aim for **leaderboard-comparable** numbers, not a submission. For scale: the official baseline is 1.2244 and the best entry is 1.0565. Our 1.68 comes from a much smaller training run. Data and size come first.
 
-### 1. Allocate precision by sensitivity
+### 1. Reproduce the official baseline end to end (size: large, GPU, 6-10 h)
+**Why:** We have never run the official trainer, evaluator or artifact count. Without this, no later number can be compared.
+**Plan:**
+1. Run the unchanged [train_gpt.py](https://github.com/openai/parameter-golf/blob/main/train_gpt.py) on one A100. Use the official sp1024 data and full validation file.
+   - Sub-steps: download about 10 train shards (about 2 GB), not the default 80; check hashes; remove the "< 22 GiB" MIG guard in our own scripts.
+2. Measure tokens per second. The [baseline record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-03-17_NaiveBaseline) used 7.2B tokens in 600 s on 8×H100.
+3. Run two tracks and name them clearly: (a) "A100 600 s", same clock time; (b) "A100 extended", more steps, as close to the baseline token count as one session allows. (b) needs more shards.
+4. Report val_bpb before and after int8+zlib, and code + model bytes.
+   - Sub-step: score one of our saved checkpoints with the official `eval_val` and explain any difference from our scorer.
+**Decision:** Works if the run produces the official "exact roundtrip" line, total size is below 16,000,000 bytes, and 3 seeds of a short fixed-token run give a standard deviation we can write down. That spread is our noise check for all later ideas.
+**Chart:** val_bpb against tokens trained (log x), our curve over the official 8×H100 log, with the quantized end point.
+**Interview angle:** Bits per byte, training budgets, and fair reproduction.
+**Sources:** [repo and rules](https://github.com/openai/parameter-golf), [baseline record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-03-17_NaiveBaseline), [data guide](https://github.com/openai/parameter-golf/blob/main/data/README.md)
 
-Measure loss changes from quantising one layer at a time on calibration text. Allocate bits under a total serialized size cap and compare with uniform precision.
+### 2. Fill all 16 MB: better quantization and real compression (size: large, GPU, 8 h)
+**Why:** We pack raw bits and use less than half the budget. The task counts **compressed** bytes, so entropy of the codes matters, not only bit width. This builds on our mixed-precision result.
+**Plan:**
+1. Take the FP32 checkpoints from idea 1. Do not retrain for each test.
+2. Compare int8, int6, int5 and mixed, each packed with zlib, lzma, brotli and zstd. Count code bytes.
+   - Sub-steps: per-row scales and clipping level; keep embeddings at higher precision.
+3. Add GPTQ (quantization that corrects the error layer by layer), using training text for calibration. It was used in records such as [full-Hessian GPTQ](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-03-29_Loader_FullGPTQ_XSA11_BigramHash2816).
+4. Spend the saved bytes on a larger model. Train 2-3 sizes and pick by final score at 16 MB.
+   - Sub-step: repeat the frozen mixed rule on new seeds with 5 shuffles each. Our current interval against uniform 5-bit includes zero.
+**Decision:** New pipeline beats int8+zlib at ≤16,000,000 total bytes on 3 training seeds, paired, by more than 2× the seed spread of the difference. Choose settings on calibration text, score validation once.
+**Chart:** val_bpb against total artifact bytes, one curve per scheme, with a vertical line at 16 MB.
+**Interview angle:** Rate-distortion, quantization error, and why compression changes the best bit width.
+**Sources:** [rules](https://github.com/openai/parameter-golf), [GPTQ record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-03-29_Loader_FullGPTQ_XSA11_BigramHash2816), [WD and int6 record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-04-03_MuonEqR_DepthRecurrence_WD090_AllInt6), [OpenAI summary](https://openai.com/index/what-parameter-golf-taught-us/)
 
-**Decision.** Require lower held-out bits per byte after decoding with all metadata counted.
+### 3. Train the model to survive quantization (size: large, GPU, 8-10 h)
+**Why:** In the official baseline, quantization costs 0.007 bits per byte (1.2172 to 1.2244). Records changed training to reduce this cost. Our own study only changed weights after training.
+**Plan:**
+1. Fix a short token budget from idea 1. Compare: baseline, stronger weight decay, late quantization-aware training (QAT), and both.
+   - Sub-steps: EMA or weight averaging; weight clipping level.
+2. Second factor: optimizer. The official script already uses Muon for matrices. Compare with AdamW only, same tokens.
+3. Measure the quantization gap and compressed size for each.
+   - Sub-step: redo per-matrix sensitivity; does QAT make layers more equal, so mixed bits stop helping?
+**Decision:** Keep a change if the **after-quantization** score at equal tokens and ≤16 MB improves on all 3 seeds, and the mean gain is above 2× the seed spread.
+**Chart:** Paired dots per recipe: score before and after quantization, with compressed size as a label.
+**Interview angle:** QAT with straight-through estimator, weight decay, Muon vs AdamW.
+**Sources:** [QAT record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-03-19_MLP3x_QAT_Int6_SlidingWindow), [WD record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-04-03_MuonEqR_DepthRecurrence_WD090_AllInt6), [baseline record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-03-17_NaiveBaseline)
 
-### 2. Trade depth for shared parameters
+### 4. Better scoring at test time: more context and legal test-time training (size: large, GPU, 6-8 h)
+**Why:** This costs almost no artifact bytes. On the [leaderboard](https://github.com/openai/parameter-golf), a sliding-window entry scores 1.1925 against the 1.2244 baseline, and the top entries use test-time training (TTT) or n-gram methods. Our scorer uses fixed 512-token windows.
+**Plan:**
+1. On one fixed checkpoint, compare no overlap, stride 64, and longer context.
+   - Sub-steps: train with longer sequences; a small n-gram mix on already-seen tokens.
+2. Add score-first TTT: score a chunk first, then train on it. Never the other order.
+3. Write a test that changes future tokens and checks that earlier scores do not change.
+4. Report evaluation time. The official limit is 10 extra minutes on 8×H100.
+**Decision:** The leak test passes. Gain is positive on 3 checkpoints and larger than the seed spread. Report it separately from model changes.
+**Chart:** Waterfall: baseline score, then the gain from each step, with evaluation seconds.
+**Interview angle:** Data leakage, causal evaluation, online learning.
+**Sources:** [sliding window record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-03-19_SlidingWindowEval), [TTT record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-04-06_SP8192_QK5_LegalTTT_1.0828), [rules](https://github.com/openai/parameter-golf)
 
-Train recurrent blocks with shared weights and compare with a shallower untied model. Match stored bytes and wall time.
+### 5. Depth recurrence and parameter sharing, at matched bytes (size: large, GPU, 10 h)
+**Why:** Our WikiText test shared one block three times and scored worse (2.161 against 2.013 at 4,000 steps). But the shared model was also smaller, so it was not an equal-bytes test. Records instead repeat only some layers, after part of training.
+**Plan:**
+1. Arms: baseline; loop two middle layers once; loop three layers. Then use the freed or equal bytes for width.
+   - Sub-steps: switch recurrence on late; layerwise LayerNorm scale; parallel attention/MLP.
+2. Match the artifact bytes. Report both equal-token and equal-wall-time results, because loops are slower.
+**Decision:** Looping wins only if it is better on 3 seeds at equal bytes **and** equal wall time.
+**Chart:** Score against compute per token, point size = stored bytes.
+**Interview angle:** Parameters vs FLOPs, weight tying, scaling laws.
+**Sources:** [3-layer recurrence record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-04-09_SP8192_3LayerRecur_ParResid_QK525_LegalTTT), [recurrence record](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-04-03_MuonEqR_DepthRecurrence_WD090_AllInt6)
 
-**Decision.** Keep sharing if validation loss falls across seeds with both constraints met. Report tokens processed.
-
-### 3. Optimise vocabulary and output cost together
-
-Compare tied embeddings and factored output layers at several vocabulary sizes. Include tokenizer overhead under the upstream rules.
-
-**Decision.** Select on development text and verify once on identical validation bytes. Reject models exceeding time or size.
+### 6. Bigger vocabulary (tokenizer study) (size: medium, GPU + CPU, 8 h)
+**Why:** Strong entries moved from 1,024 tokens to [4,096](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-04-01_Vocab4096_MLPMult4_WD085) and [8,192](https://github.com/openai/parameter-golf/tree/main/records/track_10min_16mb/2026-04-05_SP8192_GPTQ-Embeddings_SDClip_Loop45x2). A bigger vocabulary covers more bytes per token but the embedding costs more of the 16 MB.
+**Plan:**
+1. First check the download size of the documents needed to re-tokenize ([data guide](https://github.com/openai/parameter-golf/blob/main/data/README.md); size unsure). Stop if it is too large.
+2. Compare 1,024 and 4,096 (and 8,192 if cheap), with tied embeddings and equal total bytes.
+   - Sub-steps: int8 embeddings; hashed bigram embedding; verify the byte count so the tokenizer cannot "lose" text.
+**Decision:** Same validation text bytes for every arm. Better on 3 seeds at equal wall time and ≤16 MB.
+**Chart:** Stacked bars of the byte budget (embedding, other weights, code) next to each score.
+**Interview angle:** Tokenization trade-offs and why bpb, not token loss, compares tokenizers.
+**Sources:** records above, [data guide](https://github.com/openai/parameter-golf/blob/main/data/README.md)
 
 ## Tried: worked
 
