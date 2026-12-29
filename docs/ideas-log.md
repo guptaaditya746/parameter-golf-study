@@ -82,11 +82,15 @@ So far we studied how to store weights in fewer bits. Mixed 4/5/6 bits beat plai
 
 ## Tried: worked
 
-No benchmark runs yet. Record the idea, score change, uncertainty and run link here.
+| Idea | Result | Evidence |
+|---|---|---|
+| Mixed 4/5/6 bits per matrix at exactly the 5-bit size (idea 1, exact-budget version) | Beat uniform 5-bit and a shuffled layout on all 3 FineWeb seeds. Gain vs 5-bit only 0.000492 bits per byte (0.029%); seed interval [-0.0017055, +0.0007217] includes zero; seed 2 reversed on unused text. Promising, not proven | [mixed.md](../results/mixed.md) |
 
 ## Tried: did not work (and why)
 
-No failed experiments recorded. Include failures and inconclusive comparisons with the evidence and next decision.
+| Idea | Result | Why |
+|---|---|---|
+| Adaptive precision: 4 bits everywhere, a fifth bit for every matrix that rounding hurts | Never beat plain 5-bit: same layout in 64 of 80 WikiText checkpoints, slightly worse in the other 16; on FineWeb +0.000048 bits per byte, 0 of 3 seeds better | Almost every matrix is hurt by rounding, so the rule promotes almost all of them and collapses into plain 5-bit ([transfer.md](../results/transfer.md), [study.md](../results/study.md)) |
 
 ## Small-model allocation under a five-bit cap
 
