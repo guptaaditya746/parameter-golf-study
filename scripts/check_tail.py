@@ -9,12 +9,12 @@ import torch
 from check_resume import read_seed
 from fineweb import LanguageModel, load, lengths, score, atomic, SEQ, TOKENS
 from byte_lm import roundtrip
+from gpu import one_gpu
 
 
 @torch.no_grad()
 def run(data,states,out):
-    if torch.cuda.device_count() != 1 or torch.cuda.get_device_properties(0).total_memory >= 22*1024**3:
-        raise RuntimeError("expected one slice")
+    gpu = one_gpu()
     train, _, tokenizer = load(data)
     tables = tuple(t.cuda() for t in lengths(tokenizer))
     locked = json.loads(Path("results/mixed.json").read_text())
@@ -50,7 +50,7 @@ def run(data,states,out):
         print(seed,delta,flush=True)
     stats = {arm:dict(mean=statistics.mean(r["delta"][arm] for r in rows),
                       wins=sum(r["delta"][arm]<0 for r in rows)) for arm in ("uniform5","shuffle")}
-    atomic(Path("results/tail.json"),dict(rows=rows,paired=stats))
+    atomic(Path("results/tail.json"),dict(gpu=gpu,rows=rows,paired=stats))
 
 
 if __name__ == "__main__":

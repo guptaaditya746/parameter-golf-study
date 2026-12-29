@@ -19,3 +19,7 @@ Save one Markdown report per run with its date, commit, configuration, seed, dat
 ## Fixed payloads
 
 The [comparison](mixed.md) links the [scores and matrix widths](mixed.json), [interrupted arm replay](resume.json) and [unused tail diagnostic](tail.json). Regenerate the chart with `python scripts/plot_mixed.py` from the repository root.
+
+## Which GPU
+
+Scripts run on exactly one GPU: an A100 MIG slice or a full A100 40 GB ([scripts/gpu.py](../scripts/gpu.py)). New result files record `gpu` (name and memory). A slice and a full card run at different speeds, so the summary scripts refuse to compare results from different GPUs. Older files only record the name, which already tells them apart (a slice name ends in `MIG 3g.20gb`).

@@ -13,6 +13,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from byte_lm import decode, roundtrip, save
+from gpu import one_gpu
 
 SEQ = 512
 MICRO = 16
@@ -167,8 +168,7 @@ def atomic(path, obj):
 
 def run(args):
     torch.set_num_threads(2)
-    if torch.cuda.device_count()!=1 or torch.cuda.get_device_properties(0).total_memory>22*1024**3:
-        raise ValueError("wrong GPU visibility")
+    gpu=one_gpu()
     raw_train,raw_dev,sp=load(args.data)
     train_data=raw_train.long().cuda()
     tables=tuple(t.cuda() for t in lengths(sp))
@@ -193,7 +193,7 @@ def run(args):
         val=raw_dev[:SEQ*16+1] if args.pilot else raw_dev
         val=val.long().cuda()
         out=dict(config=cfg,sensitivity=risk,params=sum(v.numel() for v in original.values()),
-                 train_tokens=args.steps*TOKENS,device=torch.cuda.get_device_name(),torch=str(torch.__version__),arms={})
+                 train_tokens=args.steps*TOKENS,device=gpu["name"],gpu=gpu,torch=str(torch.__version__),arms={})
         for arm,layout in plans.items():
             dest=root/(arm+".json")
             if not dest.exists():

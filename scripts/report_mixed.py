@@ -8,11 +8,14 @@ import statistics
 import random
 
 from allocation import choose
+from gpu import same_gpu
 
 
 def audit(result, reference):
     if reference["config"] != result["config"] or reference["config"]["pilot"]:
         raise ValueError("unpaired checkpoint")
+    if "gpu" in result:  # files written before 30 Dec 2026 do not record it
+        same_gpu([result, reference])
     arms = result["arms"]
     baseline = reference["arms"]["uniform5"]
     if arms["uniform5"] != baseline:

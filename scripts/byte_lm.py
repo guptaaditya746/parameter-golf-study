@@ -13,6 +13,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from gpu import one_gpu
+
 LENGTH = 128
 BATCH = 32
 
@@ -195,8 +197,7 @@ if __name__ == "__main__":
     p.add_argument("--golf", action="store_true")
     args = p.parse_args()
     torch.set_num_threads(2)
-    device = torch.cuda.get_device_properties(0)
-    assert torch.cuda.device_count() == 1 and device.total_memory < 22*1024**3
+    gpu = one_gpu()
     parts, hashes = corpus(args.data)
     for steps in args.steps:
         for seed in args.seeds:
@@ -212,7 +213,7 @@ if __name__ == "__main__":
                 model = train(parts, cfg, folder)
                 report = dict(config=cfg, params=sum(p.numel() for p in model.parameters()),
                               tokens=steps*2*BATCH*LENGTH, validation=bpb(model, parts["validation"]),
-                              device=device.name, torch=str(torch.__version__))
+                              device=gpu["name"], gpu=gpu, torch=str(torch.__version__))
                 report.update(sensitivity(model, parts) if args.golf else {"test_bpb":bpb(model, parts["test"],100000)})
                 report["elapsed"] = time.monotonic() - start
                 result.with_suffix(".tmp").write_text(json.dumps(report, allow_nan=False))

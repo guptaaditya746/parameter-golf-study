@@ -5,12 +5,15 @@ import math
 import sys
 import hashlib
 
+from gpu import same_gpu
+
 
 def gather(repo, sets, count):
     root = Path(repo)
     rows = [json.loads(p.read_bytes()) for s in sets for p in Path("runs",s).glob("*/result.json")]
     if len(rows) != count:
         raise ValueError(f"{len(rows)}/{count}")
+    same_gpu(rows)
     groups = {}
     code = hashlib.sha256((Path('marin-speedrun/scripts/byte_lm.py')).read_bytes()).hexdigest()
     for row in rows:

@@ -3,6 +3,8 @@ import math
 import statistics as st
 import json
 
+from gpu import same_gpu
+
 
 def contrast(xs):
     delta=[a-b for a,b in xs]
@@ -13,6 +15,7 @@ def contrast(xs):
 
 
 def summarize(rows):
+    same_gpu(rows)
     by_key={}
     for run in rows:
         c=run["config"]

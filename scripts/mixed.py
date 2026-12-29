@@ -10,6 +10,7 @@ import torch
 from fineweb import load, lengths, score, LanguageModel, SEQ, TOKENS, atomic
 from byte_lm import roundtrip, decode
 from allocation import choose
+from gpu import one_gpu, same_gpu
 
 
 @torch.no_grad()
@@ -39,6 +40,8 @@ def plan(net, calibration, tables, original, seed):
 
 def assess(root, train, val, tables, out):
     ref=json.loads((root/"result.json").read_text())
+    gpu=one_gpu()
+    same_gpu([ref,dict(gpu=gpu)])  # the uniform5 score below is reused from ref
     cfg=ref["config"]
     if cfg["pilot"] or cfg["steps"]!=3000:
         raise ValueError("training dose")
@@ -73,7 +76,7 @@ def assess(root, train, val, tables, out):
             atomic(path,prior)
         metrics[key]=json.loads(path.read_text())
         print(cfg["seed"],key,metrics[key]["bpb"],flush=True)
-    atomic(target,dict(config=cfg,analysis_code=code,calibration=costs,arms=metrics))
+    atomic(target,dict(config=cfg,gpu=gpu,analysis_code=code,calibration=costs,arms=metrics))
 
 
 if __name__=="__main__":
@@ -83,8 +86,7 @@ if __name__=="__main__":
     p.add_argument("out",type=Path)
     args=p.parse_args()
     torch.set_num_threads(2)
-    if torch.cuda.device_count()!=1:
-        raise RuntimeError("expected one slice")
+    one_gpu()
     train,dev,sp=load(args.data)
     tables=tuple(t.cuda() for t in lengths(sp))
     val=dev.long().cuda()

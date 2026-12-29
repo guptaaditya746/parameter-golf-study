@@ -6,6 +6,7 @@ import torch
 
 from fineweb import LanguageModel, load, lengths, score, atomic
 from byte_lm import roundtrip
+from gpu import one_gpu, same_gpu
 
 
 def read_seed(root, seed):
@@ -21,10 +22,10 @@ def read_seed(root, seed):
 
 @torch.no_grad()
 def replay(data, states, out):
-    if torch.cuda.device_count() != 1 or torch.cuda.get_device_properties(0).total_memory >= 22*1024**3:
-        raise RuntimeError("expected one slice")
+    gpu = one_gpu()
     folder, training = read_seed(states, 1)
     _, result = read_seed(out, 1)
+    same_gpu([result, dict(gpu=gpu)])
     cfg = training["config"]
     state = torch.load(folder/"last.pt", weights_only=True, map_location="cpu")
     if result["config"] != cfg or state["config"] != cfg or state["step"] != 3000 or cfg["pilot"]:
@@ -39,7 +40,7 @@ def replay(data, states, out):
     observed = score(net,validation.long().cuda(),tables)
     observed["payload"] = size
     original_metrics = {key:prior[key] for key in observed}
-    audit = dict(seed=1, arm="mixed", original=original_metrics, replay=observed,
+    audit = dict(gpu=gpu, seed=1, arm="mixed", original=original_metrics, replay=observed,
                  identical=observed==original_metrics)
     atomic(Path("results/resume.json"),audit)
     print(audit,flush=True)

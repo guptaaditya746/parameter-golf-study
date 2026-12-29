@@ -7,6 +7,7 @@ from pathlib import Path
 import torch
 
 from byte_lm import LM, corpus, sensitivity
+from gpu import one_gpu
 
 
 def evaluate(path, parts, hashes, root):
@@ -28,7 +29,7 @@ def evaluate(path, parts, hashes, root):
     results = sensitivity(net, parts)
     if abs(results["fp32"]["test_bpb"] - meta["test_bpb"]) > .0001:
         raise ValueError("reference mismatch")
-    meta.update(results)
+    meta.update(results, rescore_gpu=gpu)
     target.with_suffix(".tmp").write_text(json.dumps(meta,allow_nan=False)+"\n")
     target.with_suffix(".tmp").replace(target)
     print(identity, cfg["steps"], cfg["seed"], cfg["shared"], results["adaptive"],flush=True)
@@ -41,8 +42,7 @@ if __name__=="__main__":
     p.add_argument("output", type=Path)
     args=p.parse_args()
     torch.set_num_threads(2)
-    if torch.cuda.device_count()!=1:
-        raise ValueError("expected one visible slice")
+    gpu = one_gpu()
     parts, hashes = corpus(args.data)
     for result in sorted(args.training.glob("*/result.json")):
         evaluate(result,parts,hashes,args.output)
