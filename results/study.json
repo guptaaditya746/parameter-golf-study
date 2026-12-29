@@ -1,0 +1,2511 @@
+[
+  {
+    "config": {
+      "steps": 500,
+      "seed": 0,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 4096000,
+    "validation": 2.785435484922971,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.790309469601907,
+    "elapsed": 12.003310929983854,
+    "penalty": {
+      "token.weight": 0.006802601772227579,
+      "position.weight": 0.009009311165448342,
+      "blocks.0.self_attn.in_proj_weight": 0.005819892905197577,
+      "blocks.0.self_attn.out_proj.weight": 0.002887760690637453,
+      "blocks.0.linear1.weight": 0.00076807451875327,
+      "blocks.0.linear2.weight": 0.0013934034372904414,
+      "blocks.1.self_attn.in_proj_weight": 0.0007904322633653926,
+      "blocks.1.self_attn.out_proj.weight": -0.0002454192427809865,
+      "blocks.1.linear1.weight": 0.0007830370093784289,
+      "blocks.1.linear2.weight": 0.0010315519398753636,
+      "blocks.2.self_attn.in_proj_weight": 0.0009249226963401469,
+      "blocks.2.self_attn.out_proj.weight": 2.0465935452573802e-05,
+      "blocks.2.linear1.weight": 0.0003809415716613529,
+      "blocks.2.linear2.weight": 0.0008090063896588617,
+      "head.weight": 0.0031577734524921297
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "head.weight",
+      "blocks.0.linear2.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.linear2.weight",
+      "blocks.1.linear1.weight",
+      "blocks.0.linear1.weight",
+      "blocks.2.linear1.weight",
+      "blocks.2.self_attn.out_proj.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.790309469601907,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.830239189268218,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.8001740157629937,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.8007293047853064,
+      "payload_bytes": 456437
+    }
+  },
+  {
+    "config": {
+      "steps": 500,
+      "seed": 0,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 4096000,
+    "validation": 2.8626474399931308,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.8727892924254435,
+    "elapsed": 8.919058095023502,
+    "penalty": {
+      "token.weight": 0.007772239957791971,
+      "position.weight": 0.007873021791197754,
+      "blocks.0.self_attn.in_proj_weight": 0.006420456322010271,
+      "blocks.0.self_attn.out_proj.weight": 0.0030970635767375576,
+      "blocks.0.linear1.weight": 0.005274363936660809,
+      "blocks.0.linear2.weight": 0.0029570696989349443,
+      "head.weight": 0.006627867398950826
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.8727892924254435,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.9151163307617396,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.880050764255688,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.880050764255688,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 500,
+      "seed": 1,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 4096000,
+    "validation": 2.744962807695426,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.7572693540042916,
+    "elapsed": 9.175141152983997,
+    "penalty": {
+      "token.weight": 0.007157058015656137,
+      "position.weight": 0.009766894742499144,
+      "blocks.0.self_attn.in_proj_weight": 0.002564949254967974,
+      "blocks.0.self_attn.out_proj.weight": 0.0030012692402072716,
+      "blocks.0.linear1.weight": 0.0009328338982799167,
+      "blocks.0.linear2.weight": 0.0005169798484936372,
+      "blocks.1.self_attn.in_proj_weight": 0.0026459530835243328,
+      "blocks.1.self_attn.out_proj.weight": 0.000566510851942148,
+      "blocks.1.linear1.weight": 0.0006256728838391901,
+      "blocks.1.linear2.weight": -1.719826508317368e-06,
+      "blocks.2.self_attn.in_proj_weight": 0.0008325680128269397,
+      "blocks.2.self_attn.out_proj.weight": -8.83990825433223e-05,
+      "blocks.2.linear1.weight": 6.105384105659084e-05,
+      "blocks.2.linear2.weight": 0.00010576933028083602,
+      "head.weight": 0.004273252925988569
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.linear1.weight",
+      "blocks.0.linear2.weight",
+      "blocks.2.linear2.weight",
+      "blocks.2.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.7572693540042916,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.7988088255573076,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.766138623461233,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.766827918884104,
+      "payload_bytes": 448245
+    }
+  },
+  {
+    "config": {
+      "steps": 500,
+      "seed": 1,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 4096000,
+    "validation": 2.894630021678182,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.901329584764316,
+    "elapsed": 8.413386999978684,
+    "penalty": {
+      "token.weight": 0.010831467351339885,
+      "position.weight": 0.010465144305002116,
+      "blocks.0.self_attn.in_proj_weight": 0.005887654069637538,
+      "blocks.0.self_attn.out_proj.weight": 0.0014449982325492883,
+      "blocks.0.linear1.weight": 0.0027444991424689924,
+      "blocks.0.linear2.weight": 0.0030138239737200756,
+      "head.weight": 0.006406009779337918
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.901329584764316,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.943220264758795,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.9105056730425356,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.9105056730425356,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 500,
+      "seed": 2,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 4096000,
+    "validation": 2.7747980140018047,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.785192937720596,
+    "elapsed": 9.196528558037244,
+    "penalty": {
+      "token.weight": 0.009198148116095428,
+      "position.weight": 0.007903462720400434,
+      "blocks.0.self_attn.in_proj_weight": 0.004765811238059303,
+      "blocks.0.self_attn.out_proj.weight": 0.00188750959321915,
+      "blocks.0.linear1.weight": 0.0004444031698294104,
+      "blocks.0.linear2.weight": 0.002493060506907341,
+      "blocks.1.self_attn.in_proj_weight": 0.002514214372963508,
+      "blocks.1.self_attn.out_proj.weight": 0.0007912921766197734,
+      "blocks.1.linear1.weight": 0.0010355075408448045,
+      "blocks.1.linear2.weight": 0.00035617606993687545,
+      "blocks.2.self_attn.in_proj_weight": 0.0015218744774849746,
+      "blocks.2.self_attn.out_proj.weight": 0.00016751110194057617,
+      "blocks.2.linear1.weight": -3.732023523728145e-05,
+      "blocks.2.linear2.weight": 0.001810289382981889,
+      "head.weight": 0.006000302705952532
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.0.linear2.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.2.linear2.weight",
+      "blocks.1.linear1.weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.785192937720596,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.8276472821374226,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.7921568036696014,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.7925708276113257,
+      "payload_bytes": 450293
+    }
+  },
+  {
+    "config": {
+      "steps": 500,
+      "seed": 2,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 4096000,
+    "validation": 2.906353735022198,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.9080823906324422,
+    "elapsed": 8.73853012197651,
+    "penalty": {
+      "token.weight": 0.007612640057791165,
+      "position.weight": 0.0074110763909800426,
+      "blocks.0.self_attn.in_proj_weight": 0.006914046529986617,
+      "blocks.0.self_attn.out_proj.weight": 0.0010707639842717498,
+      "blocks.0.linear1.weight": 0.004253818886440719,
+      "blocks.0.linear2.weight": 0.004202224091181872,
+      "head.weight": 0.0021012840282415013
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.linear1.weight",
+      "head.weight",
+      "blocks.0.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.9080823906324422,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.9478954130582675,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.917040160149752,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.917040160149752,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 500,
+      "seed": 3,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 4096000,
+    "validation": 2.7742014061859614,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.7868722054275903,
+    "elapsed": 9.835277764010243,
+    "penalty": {
+      "token.weight": 0.012077997604793556,
+      "position.weight": 0.008162296609949049,
+      "blocks.0.self_attn.in_proj_weight": 0.0032889962151005925,
+      "blocks.0.self_attn.out_proj.weight": 0.0019719530747930314,
+      "blocks.0.linear1.weight": 0.001255817316600183,
+      "blocks.0.linear2.weight": 0.0014357111694027758,
+      "blocks.1.self_attn.in_proj_weight": 0.000637711669399188,
+      "blocks.1.self_attn.out_proj.weight": 0.0001855692802812392,
+      "blocks.1.linear1.weight": 0.0005929961801749428,
+      "blocks.1.linear2.weight": 0.0005340061309291322,
+      "blocks.2.self_attn.in_proj_weight": 0.00047570401228647086,
+      "blocks.2.self_attn.out_proj.weight": -9.717019773747282e-05,
+      "blocks.2.linear1.weight": 0.00014549732263002824,
+      "blocks.2.linear2.weight": 0.00015994386530238103,
+      "head.weight": 0.005917751033538643
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.1.linear1.weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.linear2.weight",
+      "blocks.2.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.7868722054275903,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.83288302387923,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.79505441290167,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.7952222000823688,
+      "payload_bytes": 456437
+    }
+  },
+  {
+    "config": {
+      "steps": 500,
+      "seed": 3,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 4096000,
+    "validation": 2.87943071094288,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.887036685424785,
+    "elapsed": 8.431646451994311,
+    "penalty": {
+      "token.weight": 0.010140785025474663,
+      "position.weight": 0.009979121333663521,
+      "blocks.0.self_attn.in_proj_weight": 0.005289498409936755,
+      "blocks.0.self_attn.out_proj.weight": 0.001990871166388075,
+      "blocks.0.linear1.weight": 0.0023062873480701462,
+      "blocks.0.linear2.weight": 0.003518765036653271,
+      "head.weight": 0.006032807426965547
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.887036685424785,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.934459596322306,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.8945452315560587,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.8945452315560587,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 500,
+      "seed": 4,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 4096000,
+    "validation": 2.7773154960451345,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.7845832085980566,
+    "elapsed": 9.189269845956005,
+    "penalty": {
+      "token.weight": 0.013493070856092526,
+      "position.weight": 0.010383108580540146,
+      "blocks.0.self_attn.in_proj_weight": 0.002449548896238607,
+      "blocks.0.self_attn.out_proj.weight": -0.00043288033222177447,
+      "blocks.0.linear1.weight": 0.0016027063233905459,
+      "blocks.0.linear2.weight": -0.0004337402454761552,
+      "blocks.1.self_attn.in_proj_weight": 0.0010257045297454859,
+      "blocks.1.self_attn.out_proj.weight": 0.0007452008261883414,
+      "blocks.1.linear1.weight": 0.0009295662279131811,
+      "blocks.1.linear2.weight": 0.0008394473188610974,
+      "blocks.2.self_attn.in_proj_weight": 0.0007479525486022709,
+      "blocks.2.self_attn.out_proj.weight": -7.412452252220092e-05,
+      "blocks.2.linear1.weight": -8.478744687545614e-05,
+      "blocks.2.linear2.weight": 0.0006088185840540383,
+      "head.weight": 0.004323987807992591
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.1.linear1.weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.7845832085980566,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.8223897643555245,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.7927832835922106,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.7950446416016295,
+      "payload_bytes": 438005
+    }
+  },
+  {
+    "config": {
+      "steps": 500,
+      "seed": 4,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 4096000,
+    "validation": 2.9131993324571415,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.917121401530091,
+    "elapsed": 8.416332841967233,
+    "penalty": {
+      "token.weight": 0.00769072018128325,
+      "position.weight": 0.009884186910387616,
+      "blocks.0.self_attn.in_proj_weight": 0.005937185073086049,
+      "blocks.0.self_attn.out_proj.weight": 0.003312385855617883,
+      "blocks.0.linear1.weight": 0.0032700781235055487,
+      "blocks.0.linear2.weight": 0.0037939372780337877,
+      "head.weight": 0.004780429763382887
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.917121401530091,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.965522000791684,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.9249660803827644,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.9249660803827644,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 1000,
+      "seed": 0,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 8192000,
+    "validation": 2.3099885866994825,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.324786030602957,
+    "elapsed": 18.540431472007185,
+    "penalty": {
+      "token.weight": 0.012775215271390916,
+      "position.weight": 0.013136550820854076,
+      "blocks.0.self_attn.in_proj_weight": 0.006994878375892188,
+      "blocks.0.self_attn.out_proj.weight": 0.003955428987193699,
+      "blocks.0.linear1.weight": 0.0026026134555068303,
+      "blocks.0.linear2.weight": 0.0032965634517383435,
+      "blocks.1.self_attn.in_proj_weight": 0.004157336619306395,
+      "blocks.1.self_attn.out_proj.weight": 0.0028053810008739077,
+      "blocks.1.linear1.weight": 0.0034841965238294748,
+      "blocks.1.linear2.weight": 0.002731256478352151,
+      "blocks.2.self_attn.in_proj_weight": 0.002115214622961492,
+      "blocks.2.self_attn.out_proj.weight": 0.00048688288459253215,
+      "blocks.2.linear1.weight": 0.0024517846707001745,
+      "blocks.2.linear2.weight": 0.0013311457176778951,
+      "head.weight": 0.01211394197882365
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.1.linear1.weight",
+      "blocks.0.linear2.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.1.linear2.weight",
+      "blocks.0.linear1.weight",
+      "blocks.2.linear1.weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.2.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.324786030602957,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.3968035828829173,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.3399053027459304,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.3399053027459304,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 1000,
+      "seed": 0,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 8192000,
+    "validation": 2.470131091963641,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.4883062241640346,
+    "elapsed": 17.19235219300026,
+    "penalty": {
+      "token.weight": 0.013935410234112044,
+      "position.weight": 0.013253327040789742,
+      "blocks.0.self_attn.in_proj_weight": 0.01565437682948545,
+      "blocks.0.self_attn.out_proj.weight": 0.005691593847653831,
+      "blocks.0.linear1.weight": 0.014737709300386648,
+      "blocks.0.linear2.weight": 0.017693747103416868,
+      "head.weight": 0.0063712692838637786
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight",
+      "head.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.4883062241640346,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.580486714487975,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.505979993317647,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.505979993317647,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 1000,
+      "seed": 1,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 8192000,
+    "validation": 2.3028139864534385,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.3148334031515034,
+    "elapsed": 18.47622692899313,
+    "penalty": {
+      "token.weight": 0.014426592684976036,
+      "position.weight": 0.009694318063834917,
+      "blocks.0.self_attn.in_proj_weight": 0.005341609153147964,
+      "blocks.0.self_attn.out_proj.weight": 0.006104180227073819,
+      "blocks.0.linear1.weight": 0.0026782858218865613,
+      "blocks.0.linear2.weight": 0.001603738219295714,
+      "blocks.1.self_attn.in_proj_weight": 0.0038381368193052268,
+      "blocks.1.self_attn.out_proj.weight": 0.0015273779223128336,
+      "blocks.1.linear1.weight": 0.001830411353132888,
+      "blocks.1.linear2.weight": 0.0011493600557161976,
+      "blocks.2.self_attn.in_proj_weight": 0.0014109456676787424,
+      "blocks.2.self_attn.out_proj.weight": 0.0010647445914915288,
+      "blocks.2.linear1.weight": 0.0002686369006479339,
+      "blocks.2.linear2.weight": -0.00017249859881518503,
+      "head.weight": 0.008916784499284347
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.0.linear1.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.1.linear1.weight",
+      "blocks.0.linear2.weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.3148334031515034,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.3913185334000713,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.328250514827387,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.328471206618306,
+      "payload_bytes": 450293
+    }
+  },
+  {
+    "config": {
+      "steps": 1000,
+      "seed": 1,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 8192000,
+    "validation": 2.496350019070327,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.508922271349902,
+    "elapsed": 16.14460911898641,
+    "penalty": {
+      "token.weight": 0.009332982514372201,
+      "position.weight": 0.013577342355015176,
+      "blocks.0.self_attn.in_proj_weight": 0.014026905004370871,
+      "blocks.0.self_attn.out_proj.weight": 0.009472288461570777,
+      "blocks.0.linear1.weight": 0.013771338785188547,
+      "blocks.0.linear2.weight": 0.007547458633114346,
+      "head.weight": 0.00835268140445411
+    },
+    "promoted": [
+      "position.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.508922271349902,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.588663338362031,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.52792968336907,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.52792968336907,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 1000,
+      "seed": 2,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 8192000,
+    "validation": 2.3186718187588946,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.3313977109804953,
+    "elapsed": 17.841912286006846,
+    "penalty": {
+      "token.weight": 0.012082813119017821,
+      "position.weight": 0.01260220072462337,
+      "blocks.0.self_attn.in_proj_weight": 0.004973910245603452,
+      "blocks.0.self_attn.out_proj.weight": 0.00720555712319948,
+      "blocks.0.linear1.weight": 0.0022847895167128485,
+      "blocks.0.linear2.weight": 0.0038374488887020775,
+      "blocks.1.self_attn.in_proj_weight": 0.0033632927202731366,
+      "blocks.1.self_attn.out_proj.weight": 0.0019062557021634063,
+      "blocks.1.linear1.weight": 0.0021886512148805437,
+      "blocks.1.linear2.weight": 0.002702191410356658,
+      "blocks.2.self_attn.in_proj_weight": 0.0015908395204813353,
+      "blocks.2.self_attn.out_proj.weight": 0.0003236713489238596,
+      "blocks.2.linear1.weight": 0.0020763465438671247,
+      "blocks.2.linear2.weight": 7.636029698332436e-05,
+      "head.weight": 0.010488533945519407
+    },
+    "promoted": [
+      "position.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.0.linear2.weight",
+      "blocks.1.linear2.weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.linear1.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.2.linear1.weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.2.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.3313977109804953,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.4117341293451044,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.3472926847566993,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.3472926847566993,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 1000,
+      "seed": 2,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 8192000,
+    "validation": 2.5043675062882493,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.516528809661584,
+    "elapsed": 16.175661264976952,
+    "penalty": {
+      "token.weight": 0.014903328593167675,
+      "position.weight": 0.0115052953774204,
+      "blocks.0.self_attn.in_proj_weight": 0.01091178324929265,
+      "blocks.0.self_attn.out_proj.weight": 0.006574036829230856,
+      "blocks.0.linear1.weight": 0.007859263179128995,
+      "blocks.0.linear2.weight": 0.00787439765240494,
+      "head.weight": 0.01065535711685639
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.516528809661584,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.598303423802183,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.535611879461067,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.535611879461067,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 1000,
+      "seed": 3,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 8192000,
+    "validation": 2.3033418012089366,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.3179461205744682,
+    "elapsed": 17.646256975014694,
+    "penalty": {
+      "token.weight": 0.013421870038635042,
+      "position.weight": 0.010437111132910903,
+      "blocks.0.self_attn.in_proj_weight": 0.006442642083971606,
+      "blocks.0.self_attn.out_proj.weight": 0.004333962801742697,
+      "blocks.0.linear1.weight": 0.0019504552434348454,
+      "blocks.0.linear2.weight": 0.00227017099138882,
+      "blocks.1.self_attn.in_proj_weight": 0.002990950281154703,
+      "blocks.1.self_attn.out_proj.weight": 0.000715963775541617,
+      "blocks.1.linear1.weight": 0.00022890890829829758,
+      "blocks.1.linear2.weight": 0.0013266741687556483,
+      "blocks.2.self_attn.in_proj_weight": 0.0028234391792145708,
+      "blocks.2.self_attn.out_proj.weight": 0.0008638688552835561,
+      "blocks.2.linear1.weight": 0.0033567573795401096,
+      "blocks.2.linear2.weight": 0.0011309579120735158,
+      "head.weight": 0.009476931993143811
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.2.linear1.weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.linear2.weight",
+      "blocks.1.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.3179461205744682,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.383898766509167,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.3317983342821638,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.3317983342821638,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 1000,
+      "seed": 3,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 8192000,
+    "validation": 2.4987834015973847,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.5093971565318802,
+    "elapsed": 16.120758574979845,
+    "penalty": {
+      "token.weight": 0.014744932571722824,
+      "position.weight": 0.012332015980117905,
+      "blocks.0.self_attn.in_proj_weight": 0.015839258179163096,
+      "blocks.0.self_attn.out_proj.weight": 0.008723647982365357,
+      "blocks.0.linear1.weight": 0.013638568178722554,
+      "blocks.0.linear2.weight": 0.012897150970852866,
+      "head.weight": 0.008666033794326289
+    },
+    "promoted": [
+      "position.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "token.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "head.weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.5093971565318802,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.5958569694519937,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.527291757066413,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.527291757066413,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 1000,
+      "seed": 4,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 8192000,
+    "validation": 2.2981090570737845,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.3051539533311876,
+    "elapsed": 17.65853261598386,
+    "penalty": {
+      "token.weight": 0.023675819648377505,
+      "position.weight": 0.011957437766538348,
+      "blocks.0.self_attn.in_proj_weight": 0.007435841892704076,
+      "blocks.0.self_attn.out_proj.weight": 0.005550396091295262,
+      "blocks.0.linear1.weight": 0.0035877300796487432,
+      "blocks.0.linear2.weight": 0.0035701878492608863,
+      "blocks.1.self_attn.in_proj_weight": 0.0025425915103558516,
+      "blocks.1.self_attn.out_proj.weight": 0.0017347889992529453,
+      "blocks.1.linear1.weight": 0.004650582861981167,
+      "blocks.1.linear2.weight": 0.0014695917516225343,
+      "blocks.2.self_attn.in_proj_weight": 0.0029139020535686733,
+      "blocks.2.self_attn.out_proj.weight": -0.0001934804822205649,
+      "blocks.2.linear1.weight": 0.0024915126630493667,
+      "blocks.2.linear2.weight": 0.0013994228300706624,
+      "head.weight": 0.005765718370175588
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.1.linear1.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.linear2.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.2.linear1.weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.3051539533311876,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.3858318088372186,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.3191532948994964,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.319549172141145,
+      "payload_bytes": 456437
+    }
+  },
+  {
+    "config": {
+      "steps": 1000,
+      "seed": 4,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 8192000,
+    "validation": 2.508908020253678,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.5154573168171215,
+    "elapsed": 16.29295589099638,
+    "penalty": {
+      "token.weight": 0.011629638833993816,
+      "position.weight": 0.012562128766972158,
+      "blocks.0.self_attn.in_proj_weight": 0.022068985741366287,
+      "blocks.0.self_attn.out_proj.weight": 0.009189548983552509,
+      "blocks.0.linear1.weight": 0.013193993026241913,
+      "blocks.0.linear2.weight": 0.01163978581039471,
+      "head.weight": 0.014233972116009408
+    },
+    "promoted": [
+      "position.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "head.weight",
+      "token.weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.5154573168171215,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.6004076034709476,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.533622442772781,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.533622442772781,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 2000,
+      "seed": 0,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 16384000,
+    "validation": 2.0835627639142413,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.1009295947805735,
+    "elapsed": 35.98415252898121,
+    "penalty": {
+      "token.weight": 0.009061077943357976,
+      "position.weight": 0.012315849610936347,
+      "blocks.0.self_attn.in_proj_weight": 0.005336105708320105,
+      "blocks.0.self_attn.out_proj.weight": 0.005189232524483334,
+      "blocks.0.linear1.weight": 0.0024197958976395206,
+      "blocks.0.linear2.weight": 0.00364568823298983,
+      "blocks.1.self_attn.in_proj_weight": 0.003795141156589299,
+      "blocks.1.self_attn.out_proj.weight": 0.0017525032122920337,
+      "blocks.1.linear1.weight": 0.006765797484942659,
+      "blocks.1.linear2.weight": 0.004837528003469149,
+      "blocks.2.self_attn.in_proj_weight": 0.002725753033524736,
+      "blocks.2.self_attn.out_proj.weight": 0.00034086961401014193,
+      "blocks.2.linear1.weight": 0.0045293350931228105,
+      "blocks.2.linear2.weight": 0.003599596882558398,
+      "head.weight": 0.011312158860500965
+    },
+    "promoted": [
+      "position.weight",
+      "head.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "token.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.1.linear1.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.linear1.weight",
+      "blocks.0.linear2.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.2.linear2.weight",
+      "blocks.0.linear1.weight",
+      "blocks.2.self_attn.out_proj.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.1009295947805735,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.1869907386590266,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.1191505567364657,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.1191505567364657,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 2000,
+      "seed": 0,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 16384000,
+    "validation": 2.232038826057121,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.253964206267977,
+    "elapsed": 33.49911785603035,
+    "penalty": {
+      "token.weight": 0.016592026241989632,
+      "position.weight": 0.012238973366001105,
+      "blocks.0.self_attn.in_proj_weight": 0.020304443743514256,
+      "blocks.0.self_attn.out_proj.weight": 0.012089348459750404,
+      "blocks.0.linear1.weight": 0.018773454185533556,
+      "blocks.0.linear2.weight": 0.02325910568533729,
+      "head.weight": 0.019467576164415856
+    },
+    "promoted": [
+      "position.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "token.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.253964206267977,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.406704701624156,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.2829753356788114,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.2829753356788114,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 2000,
+      "seed": 1,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 16384000,
+    "validation": 2.083062466382881,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.0957270754589046,
+    "elapsed": 36.77703706303146,
+    "penalty": {
+      "token.weight": 0.00847771279163112,
+      "position.weight": 0.00818018280563848,
+      "blocks.0.self_attn.in_proj_weight": 0.005197831657026697,
+      "blocks.0.self_attn.out_proj.weight": 0.0064414382054156505,
+      "blocks.0.linear1.weight": 0.003939950548616178,
+      "blocks.0.linear2.weight": 0.0052728160928028345,
+      "blocks.1.self_attn.in_proj_weight": 0.005850505817051044,
+      "blocks.1.self_attn.out_proj.weight": 0.0008425430065770456,
+      "blocks.1.linear1.weight": 0.0029381516073403446,
+      "blocks.1.linear2.weight": 0.004110041390319452,
+      "blocks.2.self_attn.in_proj_weight": 0.001257365160458157,
+      "blocks.2.self_attn.out_proj.weight": 0.001151595830177321,
+      "blocks.2.linear1.weight": 0.0068029457375291535,
+      "blocks.2.linear2.weight": 0.00030526920528162194,
+      "head.weight": 0.009310796752410866
+    },
+    "promoted": [
+      "position.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "token.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.2.linear1.weight",
+      "blocks.0.linear2.weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.1.linear2.weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.1.linear1.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.2.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.0957270754589046,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.18745976106098,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.1141885509857983,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.1141885509857983,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 2000,
+      "seed": 1,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 16384000,
+    "validation": 2.243065665699841,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.25683389749993,
+    "elapsed": 33.64387273398461,
+    "penalty": {
+      "token.weight": 0.012461518916217162,
+      "position.weight": 0.01401882181977987,
+      "blocks.0.self_attn.in_proj_weight": 0.02134941033015636,
+      "blocks.0.self_attn.out_proj.weight": 0.00876303200941253,
+      "blocks.0.linear1.weight": 0.024205698195685965,
+      "blocks.0.linear2.weight": 0.028453325706695676,
+      "head.weight": 0.015787835366555036
+    },
+    "promoted": [
+      "position.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear2.weight",
+      "token.weight",
+      "blocks.0.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.25683389749993,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.391357339420233,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.2848148527064733,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.2848148527064733,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 2000,
+      "seed": 2,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 16384000,
+    "validation": 2.0869205531896866,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.1066413384243634,
+    "elapsed": 36.97301575099118,
+    "penalty": {
+      "token.weight": 0.008440048591092708,
+      "position.weight": 0.01160074574864911,
+      "blocks.0.self_attn.in_proj_weight": 0.005986028145930966,
+      "blocks.0.self_attn.out_proj.weight": 0.00900329177266812,
+      "blocks.0.linear1.weight": 0.0017162148729599203,
+      "blocks.0.linear2.weight": 0.002964464952922352,
+      "blocks.1.self_attn.in_proj_weight": 0.008047928147125294,
+      "blocks.1.self_attn.out_proj.weight": 0.0017141510811495841,
+      "blocks.1.linear1.weight": 0.00811173371059537,
+      "blocks.1.linear2.weight": 0.004182274103682104,
+      "blocks.2.self_attn.in_proj_weight": 0.0036962511323435088,
+      "blocks.2.self_attn.out_proj.weight": 0.0009753136130430384,
+      "blocks.2.linear1.weight": 0.008038641083978781,
+      "blocks.2.linear2.weight": 0.0022522847956993886,
+      "head.weight": 0.012195977703285177
+    },
+    "promoted": [
+      "position.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "token.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.1.linear1.weight",
+      "blocks.2.linear1.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.0.linear2.weight",
+      "blocks.2.linear2.weight",
+      "blocks.0.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.1066413384243634,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.2032439003767226,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.125758189003987,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.125758189003987,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 2000,
+      "seed": 2,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 16384000,
+    "validation": 2.2433532206920836,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.2637396940086933,
+    "elapsed": 32.737015141989104,
+    "penalty": {
+      "token.weight": 0.022521816061088273,
+      "position.weight": 0.014977281133038645,
+      "blocks.0.self_attn.in_proj_weight": 0.021014216143624864,
+      "blocks.0.self_attn.out_proj.weight": 0.01609086879737509,
+      "blocks.0.linear1.weight": 0.02573273215269678,
+      "blocks.0.linear2.weight": 0.023154024285660046,
+      "head.weight": 0.017571467438653343
+    },
+    "promoted": [
+      "blocks.0.self_attn.out_proj.weight",
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.2637396940086933,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.417763300650216,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.294385841096337,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.294385841096337,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 2000,
+      "seed": 3,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 16384000,
+    "validation": 2.080118295382761,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.0994862341745617,
+    "elapsed": 34.76432219200069,
+    "penalty": {
+      "token.weight": 0.012417319374945723,
+      "position.weight": 0.008466877884626633,
+      "blocks.0.self_attn.in_proj_weight": 0.004696846195063387,
+      "blocks.0.self_attn.out_proj.weight": 0.005174613999160194,
+      "blocks.0.linear1.weight": 0.0018727190852447784,
+      "blocks.0.linear2.weight": 0.006538436420502336,
+      "blocks.1.self_attn.in_proj_weight": 0.0015775968563644938,
+      "blocks.1.self_attn.out_proj.weight": 0.0010592411466641138,
+      "blocks.1.linear1.weight": 0.007397145796260052,
+      "blocks.1.linear2.weight": 0.001688009718218364,
+      "blocks.2.self_attn.in_proj_weight": 0.0027981577295377313,
+      "blocks.2.self_attn.out_proj.weight": 0.0018728910678960098,
+      "blocks.2.linear1.weight": 0.007224991162746441,
+      "blocks.2.linear2.weight": 0.0012781750612123055,
+      "head.weight": 0.012517069312445894
+    },
+    "promoted": [
+      "position.weight",
+      "head.weight",
+      "token.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.1.linear1.weight",
+      "blocks.2.linear1.weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.0994862341745617,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.188005278783252,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.1177369288005776,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.1177369288005776,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 2000,
+      "seed": 3,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 16384000,
+    "validation": 2.2390096268618924,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.2572946840918493,
+    "elapsed": 31.955193431989755,
+    "penalty": {
+      "token.weight": 0.017240916783694438,
+      "position.weight": 0.01506430435437478,
+      "blocks.0.self_attn.in_proj_weight": 0.02325841775473325,
+      "blocks.0.self_attn.out_proj.weight": 0.015254861131531072,
+      "blocks.0.linear1.weight": 0.02135628963619096,
+      "blocks.0.linear2.weight": 0.024261936522517846,
+      "head.weight": 0.019957210771421874
+    },
+    "promoted": [
+      "blocks.0.self_attn.out_proj.weight",
+      "position.weight",
+      "head.weight",
+      "token.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.2572946840918493,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.3966017357420766,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.2870640663858413,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.2870640663858413,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 2000,
+      "seed": 4,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 16384000,
+    "validation": 2.064853115292178,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.085891145247937,
+    "elapsed": 35.01167429599445,
+    "penalty": {
+      "token.weight": 0.018323203605574268,
+      "position.weight": 0.011084109865457048,
+      "blocks.0.self_attn.in_proj_weight": 0.006593986816730624,
+      "blocks.0.self_attn.out_proj.weight": 0.005654101629765318,
+      "blocks.0.linear1.weight": 0.003575003363485152,
+      "blocks.0.linear2.weight": 0.004914576231055623,
+      "blocks.1.self_attn.in_proj_weight": 0.0023957183265186366,
+      "blocks.1.self_attn.out_proj.weight": 0.0016960929028089211,
+      "blocks.1.linear1.weight": 0.006641454028368798,
+      "blocks.1.linear2.weight": 0.004838559899373873,
+      "blocks.2.self_attn.in_proj_weight": 0.003175487665530774,
+      "blocks.2.self_attn.out_proj.weight": 0.000419121720152571,
+      "blocks.2.linear1.weight": 0.00853343517051064,
+      "blocks.2.linear2.weight": 0.0022954524410656596,
+      "head.weight": 0.0038510355181200495
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.2.linear1.weight",
+      "head.weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.1.linear1.weight",
+      "blocks.0.linear2.weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.2.linear2.weight",
+      "blocks.2.self_attn.out_proj.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.085891145247937,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.1839384637063133,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.1032726129403323,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.1032726129403323,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 2000,
+      "seed": 4,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 16384000,
+    "validation": 2.2460397616812116,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.2563458908578973,
+    "elapsed": 32.14244760101428,
+    "penalty": {
+      "token.weight": 0.010639018765024044,
+      "position.weight": 0.013011691416327409,
+      "blocks.0.self_attn.in_proj_weight": 0.02061177674060577,
+      "blocks.0.self_attn.out_proj.weight": 0.012169148409750807,
+      "blocks.0.linear1.weight": 0.021820642793520584,
+      "blocks.0.linear2.weight": 0.030183643157026374,
+      "head.weight": 0.021664654529188088
+    },
+    "promoted": [
+      "position.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear1.weight",
+      "token.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.2563458908578973,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.405332811098442,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.287659417738321,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.287659417738321,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 4000,
+      "seed": 0,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 32768000,
+    "validation": 1.9829752709041104,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 1.9973430659191256,
+    "elapsed": 68.97372942196671,
+    "penalty": {
+      "token.weight": 0.01257932703205844,
+      "position.weight": 0.007681605100787525,
+      "blocks.0.self_attn.in_proj_weight": 0.009157044262539493,
+      "blocks.0.self_attn.out_proj.weight": 0.006591407076967926,
+      "blocks.0.linear1.weight": 0.005517547404980672,
+      "blocks.0.linear2.weight": 0.0036585869318046527,
+      "blocks.1.self_attn.in_proj_weight": 0.00845518306436821,
+      "blocks.1.self_attn.out_proj.weight": 0.0016553330145545608,
+      "blocks.1.linear1.weight": 0.009482263455320883,
+      "blocks.1.linear2.weight": 0.005766234318128394,
+      "blocks.2.self_attn.in_proj_weight": 0.004493906667045078,
+      "blocks.2.self_attn.out_proj.weight": 0.0014363991000063692,
+      "blocks.2.linear1.weight": 0.009383201448423861,
+      "blocks.2.linear2.weight": 0.0033978612330964886,
+      "head.weight": 0.011389723036040245
+    },
+    "promoted": [
+      "position.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.1.linear1.weight",
+      "blocks.2.linear1.weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.linear2.weight",
+      "blocks.2.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 1.9973430659191256,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.106252021912742,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.0172123066018828,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.0172123066018828,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 4000,
+      "seed": 0,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 32768000,
+    "validation": 2.0980304604527733,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.121332767215555,
+    "elapsed": 62.6492527150549,
+    "penalty": {
+      "token.weight": 0.02218043049912577,
+      "position.weight": 0.013081688355228938,
+      "blocks.0.self_attn.in_proj_weight": 0.023187388919927443,
+      "blocks.0.self_attn.out_proj.weight": 0.02052079791829975,
+      "blocks.0.linear1.weight": 0.04176013935190381,
+      "blocks.0.linear2.weight": 0.04203359176677601,
+      "head.weight": 0.01337113515663102
+    },
+    "promoted": [
+      "blocks.0.self_attn.out_proj.weight",
+      "position.weight",
+      "token.weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "head.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.121332767215555,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.3336216588697583,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.1628465542084636,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.1628465542084636,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 4000,
+      "seed": 1,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 32768000,
+    "validation": 1.966835731016541,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 1.987428127767829,
+    "elapsed": 69.46166925801663,
+    "penalty": {
+      "token.weight": 0.008678416545188083,
+      "position.weight": 0.006290437437957985,
+      "blocks.0.self_attn.in_proj_weight": 0.006205993956384548,
+      "blocks.0.self_attn.out_proj.weight": 0.01315529692979811,
+      "blocks.0.linear1.weight": 0.004429241190320843,
+      "blocks.0.linear2.weight": 0.003407148296243223,
+      "blocks.1.self_attn.in_proj_weight": 0.002293216666604758,
+      "blocks.1.self_attn.out_proj.weight": 0.0020973284272718384,
+      "blocks.1.linear1.weight": 0.008428869718786425,
+      "blocks.1.linear2.weight": 0.003571047762515489,
+      "blocks.2.self_attn.in_proj_weight": 0.0038625583557279075,
+      "blocks.2.self_attn.out_proj.weight": 0.0005441531073300254,
+      "blocks.2.linear1.weight": 0.01085692078366729,
+      "blocks.2.linear2.weight": 0.00298905847199582,
+      "head.weight": 0.009220333878056985
+    },
+    "promoted": [
+      "blocks.0.self_attn.out_proj.weight",
+      "position.weight",
+      "head.weight",
+      "token.weight",
+      "blocks.2.linear1.weight",
+      "blocks.1.linear1.weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.linear2.weight",
+      "blocks.0.linear2.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.2.linear2.weight",
+      "blocks.2.self_attn.out_proj.weight"
+    ],
+    "fp32": {
+      "test_bpb": 1.987428127767829,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.0885408426389733,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.0067063443881246,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.0067063443881246,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 4000,
+      "seed": 1,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 32768000,
+    "validation": 2.1009689560254152,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.1227127539613027,
+    "elapsed": 63.90263391699409,
+    "penalty": {
+      "token.weight": 0.0195148713934028,
+      "position.weight": 0.013254874884647716,
+      "blocks.0.self_attn.in_proj_weight": 0.023994159535124737,
+      "blocks.0.self_attn.out_proj.weight": 0.01640938066677311,
+      "blocks.0.linear1.weight": 0.04129664610782857,
+      "blocks.0.linear2.weight": 0.04237428939813492,
+      "head.weight": 0.02325377422316066
+    },
+    "promoted": [
+      "blocks.0.self_attn.out_proj.weight",
+      "position.weight",
+      "head.weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.linear1.weight",
+      "token.weight",
+      "blocks.0.self_attn.in_proj_weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.1227127539613027,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.321658097869929,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.1595959218649243,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.1595959218649243,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 4000,
+      "seed": 2,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 32768000,
+    "validation": 1.9814730024488239,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 1.994091875215584,
+    "elapsed": 69.7485286470037,
+    "penalty": {
+      "token.weight": 0.013299074425919155,
+      "position.weight": 0.0075589814707219816,
+      "blocks.0.self_attn.in_proj_weight": 0.006734324659834812,
+      "blocks.0.self_attn.out_proj.weight": 0.013317132604259818,
+      "blocks.0.linear1.weight": 0.003906585914348781,
+      "blocks.0.linear2.weight": 0.003852239396676005,
+      "blocks.1.self_attn.in_proj_weight": 0.008049475990982824,
+      "blocks.1.self_attn.out_proj.weight": 0.0016823342907397176,
+      "blocks.1.linear1.weight": 0.009550884533015225,
+      "blocks.1.linear2.weight": 0.006014749248624884,
+      "blocks.2.self_attn.in_proj_weight": 0.0056217688914035335,
+      "blocks.2.self_attn.out_proj.weight": 0.00106130493847445,
+      "blocks.2.linear1.weight": 0.009479511732906953,
+      "blocks.2.linear2.weight": 0.001232255693432105,
+      "head.weight": 0.0061767569057376015
+    },
+    "promoted": [
+      "blocks.0.self_attn.out_proj.weight",
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.1.linear1.weight",
+      "blocks.2.linear1.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.linear2.weight",
+      "blocks.2.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 1.994091875215584,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.1122386182676767,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.0172377119819886,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.0172377119819886,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 4000,
+      "seed": 2,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 32768000,
+    "validation": 2.105146070649571,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.125638560373489,
+    "elapsed": 66.66623965499457,
+    "penalty": {
+      "token.weight": 0.023928978110447918,
+      "position.weight": 0.01160435738431742,
+      "blocks.0.self_attn.in_proj_weight": 0.021949973746969498,
+      "blocks.0.self_attn.out_proj.weight": 0.019108476389414264,
+      "blocks.0.linear1.weight": 0.03766832812257581,
+      "blocks.0.linear2.weight": 0.03455956972557983,
+      "head.weight": 0.01853543019673909
+    },
+    "promoted": [
+      "blocks.0.self_attn.out_proj.weight",
+      "token.weight",
+      "position.weight",
+      "blocks.0.linear1.weight",
+      "head.weight",
+      "blocks.0.linear2.weight",
+      "blocks.0.self_attn.in_proj_weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.125638560373489,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.323413860897242,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.1651976685882564,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.1651976685882564,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 4000,
+      "seed": 3,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 32768000,
+    "validation": 1.9744394279764874,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 1.9962081992143987,
+    "elapsed": 70.6297560199746,
+    "penalty": {
+      "token.weight": 0.009833967976335511,
+      "position.weight": 0.007209684706819708,
+      "blocks.0.self_attn.in_proj_weight": 0.00660757344614904,
+      "blocks.0.self_attn.out_proj.weight": 0.009314408388078732,
+      "blocks.0.linear1.weight": 0.005088794656379569,
+      "blocks.0.linear2.weight": 0.004596924274911984,
+      "blocks.1.self_attn.in_proj_weight": 0.0036295218638087157,
+      "blocks.1.self_attn.out_proj.weight": 0.0033080862893459795,
+      "blocks.1.linear1.weight": 0.007867002398417533,
+      "blocks.1.linear2.weight": 0.003973831130835936,
+      "blocks.2.self_attn.in_proj_weight": 0.0026488767885890496,
+      "blocks.2.self_attn.out_proj.weight": 0.0008595692890125406,
+      "blocks.2.linear1.weight": 0.005984308319422205,
+      "blocks.2.linear2.weight": 0.001893013038047009,
+      "head.weight": 0.012869289781413329
+    },
+    "promoted": [
+      "blocks.0.self_attn.out_proj.weight",
+      "position.weight",
+      "head.weight",
+      "token.weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.linear1.weight",
+      "blocks.2.linear1.weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.0.linear2.weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.2.self_attn.out_proj.weight",
+      "blocks.2.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 1.9962081992143987,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.098731191861417,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.01620558351769,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.01620558351769,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 4000,
+      "seed": 3,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 32768000,
+    "validation": 2.101128727908067,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.1232983340137412,
+    "elapsed": 62.87285412097117,
+    "penalty": {
+      "token.weight": 0.024166486151289135,
+      "position.weight": 0.01639906170772143,
+      "blocks.0.self_attn.in_proj_weight": 0.03134005450142796,
+      "blocks.0.self_attn.out_proj.weight": 0.020569640991144666,
+      "blocks.0.linear1.weight": 0.0354206868584499,
+      "blocks.0.linear2.weight": 0.03281618159378352,
+      "head.weight": 0.0230728484744529
+    },
+    "promoted": [
+      "blocks.0.self_attn.out_proj.weight",
+      "position.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.linear2.weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.1232983340137412,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.328858848049921,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.161800327154106,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.161800327154106,
+      "payload_bytes": 189417
+    }
+  },
+  {
+    "config": {
+      "steps": 4000,
+      "seed": 4,
+      "shared": false,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 676992,
+    "tokens": 32768000,
+    "validation": 1.9661331818877663,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 1.9839390757032969,
+    "elapsed": 68.71212537202518,
+    "penalty": {
+      "token.weight": 0.014845026474525014,
+      "position.weight": 0.010703340276446927,
+      "blocks.0.self_attn.in_proj_weight": 0.005601646921252534,
+      "blocks.0.self_attn.out_proj.weight": 0.007044237396689912,
+      "blocks.0.linear1.weight": 0.004420814040428489,
+      "blocks.0.linear2.weight": 0.009367551027195553,
+      "blocks.1.self_attn.in_proj_weight": 0.0055593391891402,
+      "blocks.1.self_attn.out_proj.weight": 0.0024562562196224214,
+      "blocks.1.linear1.weight": 0.00822489829486317,
+      "blocks.1.linear2.weight": 0.0036979709588522702,
+      "blocks.2.self_attn.in_proj_weight": 0.0049599796508834615,
+      "blocks.2.self_attn.out_proj.weight": 0.00020190763211314078,
+      "blocks.2.linear1.weight": 0.009169598996052297,
+      "blocks.2.linear2.weight": 0.0027782077420379636,
+      "head.weight": 0.010416989162760348
+    },
+    "promoted": [
+      "position.weight",
+      "token.weight",
+      "blocks.0.self_attn.out_proj.weight",
+      "head.weight",
+      "blocks.1.self_attn.out_proj.weight",
+      "blocks.0.linear2.weight",
+      "blocks.2.linear1.weight",
+      "blocks.1.linear1.weight",
+      "blocks.0.self_attn.in_proj_weight",
+      "blocks.1.self_attn.in_proj_weight",
+      "blocks.2.self_attn.in_proj_weight",
+      "blocks.0.linear1.weight",
+      "blocks.1.linear2.weight",
+      "blocks.2.linear2.weight",
+      "blocks.2.self_attn.out_proj.weight"
+    ],
+    "fp32": {
+      "test_bpb": 1.9839390757032969,
+      "payload_bytes": 2709252
+    },
+    "uniform4": {
+      "test_bpb": 2.1005983477091936,
+      "payload_bytes": 374517
+    },
+    "uniform5": {
+      "test_bpb": 2.0070419187495223,
+      "payload_bytes": 458485
+    },
+    "adaptive": {
+      "test_bpb": 2.0070419187495223,
+      "payload_bytes": 458485
+    }
+  },
+  {
+    "config": {
+      "steps": 4000,
+      "seed": 4,
+      "shared": true,
+      "width": 128,
+      "hashes": {
+        "train": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+        "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "code": "29cbb8cbe7467ccc22b05ddcfb80d3fe78cebef9537b9741343f5737e3b13401"
+    },
+    "params": 280448,
+    "tokens": 32768000,
+    "validation": 2.103047538343743,
+    "device": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+    "torch": "2.4.0+cu124",
+    "test_bpb": 2.1180711072619696,
+    "elapsed": 64.27407219202723,
+    "penalty": {
+      "token.weight": 0.0185283789080537,
+      "position.weight": 0.011685533195524123,
+      "blocks.0.self_attn.in_proj_weight": 0.02413122970786219,
+      "blocks.0.self_attn.out_proj.weight": 0.02129471984718201,
+      "blocks.0.linear1.weight": 0.045215958738340944,
+      "blocks.0.linear2.weight": 0.03844637763507919,
+      "head.weight": 0.01844565525298858
+    },
+    "promoted": [
+      "blocks.0.self_attn.out_proj.weight",
+      "position.weight",
+      "blocks.0.linear1.weight",
+      "blocks.0.linear2.weight",
+      "token.weight",
+      "head.weight",
+      "blocks.0.self_attn.in_proj_weight"
+    ],
+    "fp32": {
+      "test_bpb": 2.1180711072619696,
+      "payload_bytes": 1122288
+    },
+    "uniform4": {
+      "test_bpb": 2.3092664143383166,
+      "payload_bytes": 154601
+    },
+    "uniform5": {
+      "test_bpb": 2.1556315658484126,
+      "payload_bytes": 189417
+    },
+    "adaptive": {
+      "test_bpb": 2.1556315658484126,
+      "payload_bytes": 189417
+    }
+  }
+]
