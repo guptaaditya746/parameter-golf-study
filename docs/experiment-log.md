@@ -36,3 +36,8 @@ Resumed from the three local step-3,000 checkpoints. The analysis hash matched t
 - `scripts/compress_official.py`: 12 arms = bits 8/6/5 x embedding kept in 16 bits or not x official floor or none. Clip percentile per arm chosen on 2,097,152 tokens of `fineweb_train_000079.bin` (never read by the run). The candidate was fixed from calibration text before validation. The control arm reproduced the trainer's round-trip score exactly.
 - Results on the full validation set are in `results/compress_official.json`; chart `docs/figures/compress_official.svg` from `scripts/plot_compress.py`.
 - Candidate: 6-bit + 16-bit embedding, brotli, 11,865,116 bytes, 1.22427 (-0.0024 vs control). 8-bit + 16-bit embedding 1.21932 but 16,032,978 bytes (over cap). Floor: no effect (max difference 0.00001).
+
+## 30 Dec 2026: end-of-session cleanup (outside the repo)
+
+- Removed the golf smoke-test run folder (72,620,030 bytes), the Triton and Inductor compile caches (87,514,169 and 77,272,290 bytes), the shared uv package cache (33,057,596,148 bytes) and temporary socket files (2,318,708 bytes). All rebuild themselves on the next run.
+- Kept: the baseline replica checkpoint behind `results/compress_official.json`, the golf data and the environments.
