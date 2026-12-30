@@ -1,0 +1,646 @@
+{
+  "run": "golf-baseline-s1337",
+  "smoke": false,
+  "gpu": {
+    "name": "NVIDIA A100-SXM4-40GB",
+    "memory_gib": 39.49
+  },
+  "torch": "2.8.0+cu128",
+  "code_bytes": 47686,
+  "cap": 16000000,
+  "calib_shard": "fineweb_train_000079.bin",
+  "calib_tokens": 2097152,
+  "val_tokens": 62021632,
+  "trainer_prequant": {
+    "step": 13780,
+    "bpb": 1.219
+  },
+  "trainer_roundtrip_bpb": 1.22667696,
+  "calibration": [
+    {
+      "bits": 8,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.99984,
+      "calib_bpb": 1.2014361105942624
+    },
+    {
+      "bits": 8,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.99,
+      "calib_bpb": 1.2015121461423768
+    },
+    {
+      "bits": 8,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.9,
+      "calib_bpb": 1.210263855149723
+    },
+    {
+      "bits": 8,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.5,
+      "calib_bpb": 1.257102575853454
+    },
+    {
+      "bits": 8,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.99984,
+      "calib_bpb": 1.2014242196971188
+    },
+    {
+      "bits": 8,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.99,
+      "calib_bpb": 1.201534989468129
+    },
+    {
+      "bits": 8,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.9,
+      "calib_bpb": 1.2102694075737692
+    },
+    {
+      "bits": 8,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.5,
+      "calib_bpb": 1.2570950245567514
+    },
+    {
+      "bits": 8,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.99984,
+      "calib_bpb": 1.1942932436720561
+    },
+    {
+      "bits": 8,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.99,
+      "calib_bpb": 1.194336234676122
+    },
+    {
+      "bits": 8,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.9,
+      "calib_bpb": 1.2041143909216956
+    },
+    {
+      "bits": 8,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.5,
+      "calib_bpb": 1.2530112101385367
+    },
+    {
+      "bits": 8,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.99984,
+      "calib_bpb": 1.194295466819096
+    },
+    {
+      "bits": 8,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.99,
+      "calib_bpb": 1.1943542419494009
+    },
+    {
+      "bits": 8,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.9,
+      "calib_bpb": 1.2041192335064321
+    },
+    {
+      "bits": 8,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.5,
+      "calib_bpb": 1.2530119069133188
+    },
+    {
+      "bits": 6,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.99984,
+      "calib_bpb": 1.3234383135143617
+    },
+    {
+      "bits": 6,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.99,
+      "calib_bpb": 1.3204088630515103
+    },
+    {
+      "bits": 6,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.9,
+      "calib_bpb": 1.3184009889356743
+    },
+    {
+      "bits": 6,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.5,
+      "calib_bpb": 1.3255801382272456
+    },
+    {
+      "bits": 6,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.99984,
+      "calib_bpb": 1.323434725124233
+    },
+    {
+      "bits": 6,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.99,
+      "calib_bpb": 1.3204079049861848
+    },
+    {
+      "bits": 6,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.9,
+      "calib_bpb": 1.3184042463577814
+    },
+    {
+      "bits": 6,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.5,
+      "calib_bpb": 1.3255885822666382
+    },
+    {
+      "bits": 6,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.99984,
+      "calib_bpb": 1.1992858244226163
+    },
+    {
+      "bits": 6,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.99,
+      "calib_bpb": 1.1992107600043547
+    },
+    {
+      "bits": 6,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.9,
+      "calib_bpb": 1.2085999765664692
+    },
+    {
+      "bits": 6,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.5,
+      "calib_bpb": 1.2554665922131236
+    },
+    {
+      "bits": 6,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.99984,
+      "calib_bpb": 1.1992809774830373
+    },
+    {
+      "bits": 6,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.99,
+      "calib_bpb": 1.1992070518560602
+    },
+    {
+      "bits": 6,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.9,
+      "calib_bpb": 1.20858510477971
+    },
+    {
+      "bits": 6,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.5,
+      "calib_bpb": 1.255477135286548
+    },
+    {
+      "bits": 5,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.99984,
+      "calib_bpb": 1.633710747926002
+    },
+    {
+      "bits": 5,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.99,
+      "calib_bpb": 1.6379526692519968
+    },
+    {
+      "bits": 5,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.9,
+      "calib_bpb": 1.6213871057393887
+    },
+    {
+      "bits": 5,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.5,
+      "calib_bpb": 1.6372659410911254
+    },
+    {
+      "bits": 5,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.99984,
+      "calib_bpb": 1.6337031095324512
+    },
+    {
+      "bits": 5,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.99,
+      "calib_bpb": 1.6379450221487615
+    },
+    {
+      "bits": 5,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.9,
+      "calib_bpb": 1.621411575598773
+    },
+    {
+      "bits": 5,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.5,
+      "calib_bpb": 1.6372552020497935
+    },
+    {
+      "bits": 5,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.99984,
+      "calib_bpb": 1.2165409380339645
+    },
+    {
+      "bits": 5,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.99,
+      "calib_bpb": 1.2163701236960927
+    },
+    {
+      "bits": 5,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.9,
+      "calib_bpb": 1.2241589770511987
+    },
+    {
+      "bits": 5,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.5,
+      "calib_bpb": 1.271828292488969
+    },
+    {
+      "bits": 5,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.99984,
+      "calib_bpb": 1.2165385559351776
+    },
+    {
+      "bits": 5,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.99,
+      "calib_bpb": 1.216364083529699
+    },
+    {
+      "bits": 5,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.9,
+      "calib_bpb": 1.2241648212496847
+    },
+    {
+      "bits": 5,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.5,
+      "calib_bpb": 1.271780506803433
+    }
+  ],
+  "arms": [
+    {
+      "bits": 8,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.99984,
+      "official": true,
+      "calib_bpb": 1.2014361105942624,
+      "raw_bytes": 17224025,
+      "model_bytes": {
+        "zlib": 15816133,
+        "lzma": 15847328,
+        "zstd": 15786069,
+        "brotli": 15705871
+      },
+      "total_bytes": {
+        "zlib": 15863819,
+        "lzma": 15895014,
+        "zstd": 15833755,
+        "brotli": 15753557
+      },
+      "loss": 2.0711926612178835,
+      "bpb": 1.2266769586185058
+    },
+    {
+      "bits": 8,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.99984,
+      "calib_bpb": 1.2014242196971188,
+      "official": false,
+      "raw_bytes": 17224025,
+      "model_bytes": {
+        "zlib": 15821551,
+        "lzma": 15854728,
+        "zstd": 15790397,
+        "brotli": 15713358
+      },
+      "total_bytes": {
+        "zlib": 15869237,
+        "lzma": 15902414,
+        "zstd": 15838083,
+        "brotli": 15761044
+      },
+      "loss": 2.0711895823557427,
+      "bpb": 1.226675135142922
+    },
+    {
+      "bits": 8,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.99984,
+      "calib_bpb": 1.1942932436720561,
+      "official": false,
+      "raw_bytes": 17745947,
+      "model_bytes": {
+        "zlib": 16117262,
+        "lzma": 16111748,
+        "zstd": 16082173,
+        "brotli": 15985292
+      },
+      "total_bytes": {
+        "zlib": 16164948,
+        "lzma": 16159434,
+        "zstd": 16129859,
+        "brotli": 16032978
+      },
+      "loss": 2.0587663623587864,
+      "bpb": 1.2193174044945554
+    },
+    {
+      "bits": 8,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.99984,
+      "calib_bpb": 1.194295466819096,
+      "official": false,
+      "raw_bytes": 17745947,
+      "model_bytes": {
+        "zlib": 16122665,
+        "lzma": 16119864,
+        "zstd": 16085674,
+        "brotli": 15991372
+      },
+      "total_bytes": {
+        "zlib": 16170351,
+        "lzma": 16167550,
+        "zstd": 16133360,
+        "brotli": 16039058
+      },
+      "loss": 2.0587682711560067,
+      "bpb": 1.2193185349917866
+    },
+    {
+      "bits": 6,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.9,
+      "calib_bpb": 1.3184009889356743,
+      "official": false,
+      "raw_bytes": 17224025,
+      "model_bytes": {
+        "zlib": 12024940,
+        "lzma": 11755668,
+        "zstd": 11593464,
+        "brotli": 11543030
+      },
+      "total_bytes": {
+        "zlib": 12072626,
+        "lzma": 11803354,
+        "zstd": 11641150,
+        "brotli": 11590716
+      },
+      "loss": 2.2732738510744523,
+      "bpb": 1.3463608219349699
+    },
+    {
+      "bits": 6,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.9,
+      "calib_bpb": 1.3184042463577814,
+      "official": false,
+      "raw_bytes": 17224025,
+      "model_bytes": {
+        "zlib": 12028974,
+        "lzma": 11763436,
+        "zstd": 11595751,
+        "brotli": 11552917
+      },
+      "total_bytes": {
+        "zlib": 12076660,
+        "lzma": 11811122,
+        "zstd": 11643437,
+        "brotli": 11600603
+      },
+      "loss": 2.273274315063271,
+      "bpb": 1.3463610967352835
+    },
+    {
+      "bits": 6,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.99,
+      "calib_bpb": 1.1992107600043547,
+      "official": false,
+      "raw_bytes": 17745947,
+      "model_bytes": {
+        "zlib": 12364465,
+        "lzma": 11996000,
+        "zstd": 12194332,
+        "brotli": 11810589
+      },
+      "total_bytes": {
+        "zlib": 12412151,
+        "lzma": 12043686,
+        "zstd": 12242018,
+        "brotli": 11858275
+      },
+      "loss": 2.067127341182398,
+      "bpb": 1.2242692471050785
+    },
+    {
+      "bits": 6,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.99,
+      "calib_bpb": 1.1992070518560602,
+      "official": false,
+      "raw_bytes": 17745947,
+      "model_bytes": {
+        "zlib": 12367924,
+        "lzma": 12012276,
+        "zstd": 12057018,
+        "brotli": 11817430
+      },
+      "total_bytes": {
+        "zlib": 12415610,
+        "lzma": 12059962,
+        "zstd": 12104704,
+        "brotli": 11865116
+      },
+      "loss": 2.0671309722869657,
+      "bpb": 1.2242713976497337
+    },
+    {
+      "bits": 5,
+      "keep_embedding": false,
+      "floor": "official",
+      "percentile": 99.9,
+      "calib_bpb": 1.6213871057393887,
+      "official": false,
+      "raw_bytes": 17224025,
+      "model_bytes": {
+        "zlib": 10443298,
+        "lzma": 9746868,
+        "zstd": 10170876,
+        "brotli": 9330283
+      },
+      "total_bytes": {
+        "zlib": 10490984,
+        "lzma": 9794554,
+        "zstd": 10218562,
+        "brotli": 9377969
+      },
+      "loss": 2.7940258629302215,
+      "bpb": 1.6547794958994118
+    },
+    {
+      "bits": 5,
+      "keep_embedding": false,
+      "floor": "none",
+      "percentile": 99.9,
+      "calib_bpb": 1.621411575598773,
+      "official": false,
+      "raw_bytes": 17224025,
+      "model_bytes": {
+        "zlib": 10448819,
+        "lzma": 9738560,
+        "zstd": 9563790,
+        "brotli": 9338613
+      },
+      "total_bytes": {
+        "zlib": 10496505,
+        "lzma": 9786246,
+        "zstd": 9611476,
+        "brotli": 9386299
+      },
+      "loss": 2.794038053705802,
+      "bpb": 1.6547867159633838
+    },
+    {
+      "bits": 5,
+      "keep_embedding": true,
+      "floor": "official",
+      "percentile": 99.99,
+      "calib_bpb": 1.2163701236960927,
+      "official": false,
+      "raw_bytes": 17745947,
+      "model_bytes": {
+        "zlib": 10783858,
+        "lzma": 10077748,
+        "zstd": 9774815,
+        "brotli": 9664496
+      },
+      "total_bytes": {
+        "zlib": 10831544,
+        "lzma": 10125434,
+        "zstd": 9822501,
+        "brotli": 9712182
+      },
+      "loss": 2.0965844488036853,
+      "bpb": 1.2417154054771014
+    },
+    {
+      "bits": 5,
+      "keep_embedding": true,
+      "floor": "none",
+      "percentile": 99.99,
+      "calib_bpb": 1.216364083529699,
+      "official": false,
+      "raw_bytes": 17745947,
+      "model_bytes": {
+        "zlib": 10790429,
+        "lzma": 10084396,
+        "zstd": 9779304,
+        "brotli": 9672046
+      },
+      "total_bytes": {
+        "zlib": 10838115,
+        "lzma": 10132082,
+        "zstd": 9826990,
+        "brotli": 9719732
+      },
+      "loss": 2.0965848110922263,
+      "bpb": 1.241715620044782
+    }
+  ],
+  "candidate": {
+    "bits": 6,
+    "keep_embedding": true,
+    "floor": "none",
+    "percentile": 99.99,
+    "compressor": "brotli",
+    "total_bytes": 11865116,
+    "bpb": 1.2242713976497337,
+    "minus_control": -0.0024055609687720914
+  },
+  "seconds": 1904.896917104721
+}

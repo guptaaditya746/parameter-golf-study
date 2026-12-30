@@ -12,6 +12,12 @@
 
 ![Paired changes across all three seeds](docs/figures/mixed.svg)
 
+### Official baseline replica and a better export
+
+We retrained the official baseline on one A100 (1.2267 bits per byte after the official int8 export; the record is 1.2244). Storing the same model as **6-bit weights with a 16-bit embedding** gave **1.2243 at 11.87 MB instead of 15.86 MB**. One model, one seed. Removing the official rounding floor changed nothing. [Findings](docs/findings.md#compressing-the-official-baseline-replica)
+
+![Size against score for each export](docs/figures/compress_official.svg)
+
 ### Earlier adaptive precision study
 
 I tested one idea: start every weight matrix at 4 bits and give a fifth bit to each matrix that rounding to 4 bits makes worse (**adaptive precision**), never storing more than plain 5-bit. **It never beat plain 5-bit.** On small WikiText models it chose the same layout in 64 of 80 cases and was slightly worse in the other 16. On FineWeb (3 seeds) the difference was +0.00005 bits per byte [-0.00008, +0.00017], an interval that includes zero, while storing up to 1% fewer bytes.

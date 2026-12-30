@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="420" viewBox="0 0 950 420">
+<title>Stored size against bits per byte for each compression arm</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="14" fill="#192635">
+<text x="24.0" y="34.0" font-size="22" text-anchor="start" fill="#192635">Compressing one trained model: size against score</text>
+<text x="24.0" y="58.0" font-size="14" text-anchor="start" fill="#192635">Official baseline replica, 13,780 steps, one seed. Lower is better. Sizes use brotli and include the code.</text>
+<path d="M134.7 90 V330" stroke="#e3e8eb"/>
+<text x="134.7" y="352.0" font-size="14" text-anchor="middle" fill="#192635">9 MB</text>
+<path d="M224.1 90 V330" stroke="#e3e8eb"/>
+<text x="224.1" y="352.0" font-size="14" text-anchor="middle" fill="#192635">10 MB</text>
+<path d="M313.5 90 V330" stroke="#e3e8eb"/>
+<text x="313.5" y="352.0" font-size="14" text-anchor="middle" fill="#192635">11 MB</text>
+<path d="M402.9 90 V330" stroke="#e3e8eb"/>
+<text x="402.9" y="352.0" font-size="14" text-anchor="middle" fill="#192635">12 MB</text>
+<path d="M492.4 90 V330" stroke="#e3e8eb"/>
+<text x="492.4" y="352.0" font-size="14" text-anchor="middle" fill="#192635">13 MB</text>
+<path d="M581.8 90 V330" stroke="#e3e8eb"/>
+<text x="581.8" y="352.0" font-size="14" text-anchor="middle" fill="#192635">14 MB</text>
+<path d="M671.2 90 V330" stroke="#e3e8eb"/>
+<text x="671.2" y="352.0" font-size="14" text-anchor="middle" fill="#192635">15 MB</text>
+<path d="M760.6 90 V330" stroke="#e3e8eb"/>
+<text x="760.6" y="352.0" font-size="14" text-anchor="middle" fill="#192635">16 MB</text>
+<path d="M850.0 90 V330" stroke="#e3e8eb"/>
+<text x="850.0" y="352.0" font-size="14" text-anchor="middle" fill="#192635">17 MB</text>
+<path d="M90 330.0 H850" stroke="#e3e8eb"/>
+<text x="82.0" y="335.0" font-size="14" text-anchor="end" fill="#192635">1.20</text>
+<path d="M90 300.0 H850" stroke="#e3e8eb"/>
+<text x="82.0" y="305.0" font-size="14" text-anchor="end" fill="#192635">1.22</text>
+<path d="M90 270.0 H850" stroke="#e3e8eb"/>
+<text x="82.0" y="275.0" font-size="14" text-anchor="end" fill="#192635">1.24</text>
+<path d="M90 240.0 H850" stroke="#e3e8eb"/>
+<text x="82.0" y="245.0" font-size="14" text-anchor="end" fill="#192635">1.26</text>
+<path d="M90 210.0 H850" stroke="#e3e8eb"/>
+<text x="82.0" y="215.0" font-size="14" text-anchor="end" fill="#192635">1.28</text>
+<path d="M90 180.0 H850" stroke="#e3e8eb"/>
+<text x="82.0" y="185.0" font-size="14" text-anchor="end" fill="#192635">1.30</text>
+<path d="M90 150.0 H850" stroke="#e3e8eb"/>
+<text x="82.0" y="155.0" font-size="14" text-anchor="end" fill="#192635">1.32</text>
+<path d="M90 120.0 H850" stroke="#e3e8eb"/>
+<text x="82.0" y="125.0" font-size="14" text-anchor="end" fill="#192635">1.34</text>
+<path d="M90 90.0 H850" stroke="#e3e8eb"/>
+<text x="82.0" y="95.0" font-size="14" text-anchor="end" fill="#192635">1.36</text>
+<path d="M760.6 84 V330" stroke="#b84012" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="754.6" y="80.0" font-size="14" text-anchor="end" fill="#b84012">16 MB cap</text>
+<path d="M90 290.0 H850" stroke="#3b4c5d" stroke-dasharray="3 3"/>
+<text x="96.0" y="284.0" font-size="14" text-anchor="start" fill="#3b4c5d">official int8 control 1.2267</text>
+<circle cx="738.6" cy="290.0" r="7" fill="#8a96a0" stroke="white"/>
+<text x="727.6" y="295.0" font-size="13" text-anchor="end" fill="#192635">8-bit: 1.2267</text>
+<circle cx="763.5" cy="301.0" r="7" fill="#146477" stroke="white"/>
+<text x="752.5" y="317.0" font-size="13" text-anchor="end" fill="#192635">8-bit + 16-bit embedding: 1.2193</text>
+<circle cx="366.3" cy="110.5" r="7" fill="#8a96a0" stroke="white"/>
+<text x="377.3" y="115.5" font-size="13" text-anchor="start" fill="#192635">6-bit: 1.3464</text>
+<circle cx="390.3" cy="293.6" r="7" fill="#146477" stroke="white"/>
+<text x="401.3" y="298.6" font-size="13" text-anchor="start" fill="#192635">6-bit + 16-bit embedding: 1.2243</text>
+<circle cx="168.5" cy="90.0" r="7" fill="#8a96a0" stroke="white"/>
+<text x="179.5" y="95.0" font-size="13" text-anchor="start" fill="#192635">5-bit: 1.655 (off chart)</text>
+<circle cx="198.4" cy="267.4" r="7" fill="#146477" stroke="white"/>
+<text x="209.4" y="272.4" font-size="13" text-anchor="start" fill="#192635">5-bit + 16-bit embedding: 1.2417</text>
+<text x="24.0" y="392.0" font-size="14" text-anchor="start" fill="#192635">Teal: token embedding kept in 16 bits. Grey: everything quantized. 5-bit grey (1.655) is above the chart.</text>
+</g>
+</svg>

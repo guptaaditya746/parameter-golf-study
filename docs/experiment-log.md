@@ -29,3 +29,10 @@ The research step closed when the five-hour Codex allowance reached the reserved
 Resumed from the three local step-3,000 checkpoints. The analysis hash matched the archived seed 1 mixed score. Completed the missing shuffled evaluation and the other two pairs. The [fresh replay](../results/resume.json) exactly matched the saved score. The audit reconstructed the allocation, random permutation, scored counts, and stored size. Added a post-hoc check using the unused tail with fixed layouts. All comparisons share the same training runs.
 
 [Study table](../results/mixed.md) · [Protocol](../docs/allocation.md)
+
+## 30 Dec 2026: official baseline replica and compression study
+
+- Replica: official `train_gpt.py`, seed 1337, 13,780 steps, one A100 40 GB (shared with other jobs), 16,738 s of training. Pre-export 1.2190, official int8 + zlib round trip **1.22667696** bits per byte at 15,863,819 bytes. The official record is 1.2244 (8 x H100, 10 min).
+- `scripts/compress_official.py`: 12 arms = bits 8/6/5 x embedding kept in 16 bits or not x official floor or none. Clip percentile per arm chosen on 2,097,152 tokens of `fineweb_train_000079.bin` (never read by the run). The candidate was fixed from calibration text before validation. The control arm reproduced the trainer's round-trip score exactly.
+- Results on the full validation set are in `results/compress_official.json`; chart `docs/figures/compress_official.svg` from `scripts/plot_compress.py`.
+- Candidate: 6-bit + 16-bit embedding, brotli, 11,865,116 bytes, 1.22427 (-0.0024 vs control). 8-bit + 16-bit embedding 1.21932 but 16,032,978 bytes (over cap). Floor: no effect (max difference 0.00001).
